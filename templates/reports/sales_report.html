@@ -1,0 +1,52 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block dashboard_content %}
+<h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 2rem;">{{ title }}</h2>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+        <div>
+            <div style="font-size: 0.875rem; color: var(--text-gray); margin-bottom: 0.5rem;">Total Sales Amount</div>
+            <div style="font-size: 2rem; font-weight: 700; color: var(--success-green);">₹{{ total_sales.total_amount|floatformat:2|default:"0" }}</div>
+        </div>
+        <div>
+            <div style="font-size: 0.875rem; color: var(--text-gray); margin-bottom: 0.5rem;">Total Units Sold</div>
+            <div style="font-size: 2rem; font-weight: 700; color: var(--primary-blue);">{{ total_sales.total_units|default:"0" }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Customer</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sale in sales %}
+            <tr>
+                <td>{{ sale.sale_date }}</td>
+                <td><strong>{{ sale.product.product_name }}</strong></td>
+                <td>{{ sale.quantity }}</td>
+                <td>₹{{ sale.selling_price }}</td>
+                <td style="font-weight: 600;">₹{{ sale.get_total_amount|floatformat:2 }}</td>
+                <td>{{ sale.customer|default:"-" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 2rem;">No sales records found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

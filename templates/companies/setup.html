@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Company Setup - SmartStock{% endblock %}
+
+{% block extra_css %}
+<style>
+.auth-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--very-light-blue) 0%, var(--light-blue) 100%); padding: 2rem 0; }
+.auth-card { background: white; padding: 3rem; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); width: 100%; max-width: 600px; }
+.auth-header { text-align: center; margin-bottom: 2rem; }
+.auth-title { font-size: 2rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1 class="auth-title">Setup Your Company</h1>
+            <p class="auth-subtitle">Tell us about your business</p>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label">Company Name *</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Email *</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone *</label>
+                    <input type="text" name="phone" class="form-control" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Address *</label>
+                <textarea name="address" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">City *</label>
+                    <input type="text" name="city" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">State *</label>
+                    <input type="text" name="state" class="form-control" required>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">GST/VAT Number</label>
+                    <input type="text" name="tax_number" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Industry</label>
+                    <select name="industry" class="form-control">
+                        <option value="retail">Retail</option>
+                        <option value="manufacturing">Manufacturing</option>
+                        <option value="wholesale">Wholesale</option>
+                        <option value="ecommerce">E-commerce</option>
+                        <option value="distribution">Distribution</option>
+                        <option value="pharmacy">Pharmacy</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Complete Setup</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

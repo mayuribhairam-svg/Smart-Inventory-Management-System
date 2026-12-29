@@ -1,0 +1,131 @@
+
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block page_title %}Record Purchase{% endblock %}
+
+{% block dashboard_content %}
+
+<div style="max-width: 850px;">
+    <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 2rem;">
+        Record Raw Material Purchase
+    </h2>
+
+    <div class="card">
+        <form method="post">
+            {% csrf_token %}
+
+            <h3 style="margin-bottom: 1rem;">Purchase Details</h3>
+
+            <div class="form-group">
+                <label class="form-label">Supplier</label>
+                <input type="text" name="supplier"
+                       class="form-control"
+                       placeholder="Supplier name">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Invoice Number *</label>
+                <input type="text" name="invoice_number"
+                       class="form-control"
+                       placeholder="Enter invoice number" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Purchase Date *</label>
+                <input type="date" name="purchase_date"
+                       class="form-control" required>
+            </div>
+
+            <hr style="margin: 1.5rem 0;">
+
+            <h3 style="margin-bottom: 1rem;">Raw Materials</h3>
+
+            <div id="material-container">
+
+                <div class="material-row"
+                     style="border: 1px solid #ddd; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+
+                    <div class="form-group">
+                        <label class="form-label">Raw Material *</label>
+                        <select name="product[]" class="form-control" required>
+                            <option value="">Select Raw Material</option>
+                            {% for product in products %}
+                            <option value="{{ product.id }}">
+                                {{ product.product_name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Quantity *</label>
+                            <input type="number" name="quantity[]"
+                                   class="form-control" min="1" required>
+                        </div>
+
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Purchase Price *</label>
+                            <input type="number" name="purchase_price[]"
+                                   class="form-control" min="0"
+                                   step="0.01" required>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button type="button" class="btn btn-secondary"
+                    onclick="addMaterial()">
+                + Add Another Material
+            </button>
+
+            <hr style="margin: 1.5rem 0;">
+
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button type="submit" class="btn btn-primary">
+                    Record Purchase
+                </button>
+
+                <a href="{% url 'purchases:list' %}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+document.querySelector('input[name="purchase_date"]').valueAsDate = new Date();
+
+function addMaterial() {
+    const container = document.getElementById('material-container');
+    const firstRow = container.querySelector('.material-row');
+    const newRow = firstRow.cloneNode(true);
+
+    newRow.querySelectorAll('input').forEach(input => {
+        input.value = '';
+    });
+
+    newRow.querySelector('select').selectedIndex = 0;
+
+    const removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.className = 'btn btn-secondary';
+    removeButton.textContent = 'Remove Material';
+    removeButton.style.marginTop = '10px';
+
+    removeButton.onclick = function() {
+        newRow.remove();
+    };
+
+    newRow.appendChild(removeButton);
+    container.appendChild(newRow);
+}
+</script>
+
+{% endblock %}

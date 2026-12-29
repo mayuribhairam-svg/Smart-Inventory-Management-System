@@ -1,0 +1,2 @@
+Product_ID,Product_Name,Category,Quantity,Price,Stock_Status,Recommendation
+P005,Printer,Electronics,10,8000,LOW,REORDER SOON

@@ -1,0 +1,424 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inventory Management | SmartStock</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magic-bento.css' %}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+    <nav class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">📦</span>
+            <span>SmartStock</span>
+        </div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <a href="{% url 'dashboard' %}" data-page="dashboard">
+            ▦ <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'inventory' %}" data-page="inventory">
+            ▤ <span>Inventory</span>
+        </a>
+
+        <a href="{% url 'sales' %}" data-page="sales">
+            ↗ <span>Sales</span>
+        </a>
+
+        <a href="{% url 'forecasting' %}" data-page="forecasting">
+            ◒ <span>Forecasting</span>
+        </a>
+
+        <a href="{% url 'alerts' %}" data-page="alerts">
+            ⚠ <span>Reorder Alerts</span>
+            <b class="badge">12</b>
+        </a>
+
+        <a href="{% url 'reports' %}" data-page="reports">
+            ▥ <span>Reports</span>
+        </a>
+
+        <div class="nav-title">ACCOUNT</div>
+
+        <a href="{% url 'profile' %}" data-page="profile">
+            ◉ <span>Profile & Settings</span>
+        </a>
+
+        <a href="{% url 'login' %}">
+            ↩ <span>Logout</span>
+        </a>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-btn" onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <div>
+                <div class="page-kicker">
+                    SMART INVENTORY FORECASTING
+                </div>
+
+                <h1>
+                    Inventory Management
+                </h1>
+            </div>
+
+
+            <div class="top-actions">
+
+                <button class="icon-btn"
+                        onclick="showToast('No new notifications')">
+                    🔔
+                </button>
+
+                <div class="avatar">
+
+                    <img
+                        id="userPhoto"
+                        src="https://via.placeholder.com/45"
+                        alt="Profile Photo"
+                        style="
+                            width:45px;
+                            height:45px;
+                            border-radius:50%;
+                            object-fit:cover;
+                            object-position:center;
+                            display:block;
+                            background:var(--surface-soft);
+                        "
+                    >
+
+                </div>
+
+
+                <div class="user-name">
+
+                    <span id="userName">
+                        Admin User
+                    </span>
+
+                    <br>
+
+                    <small id="userRole">
+                        Administrator
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="content">
+
+            <!-- TOOLBAR -->
+
+            <div class="toolbar">
+
+                <div class="search">
+
+                    <span>⌕</span>
+
+                    <input
+                        id="inventorySearch"
+                        oninput="filterTable()"
+                        placeholder="Search products..."
+                    >
+
+                </div>
+
+
+                <button
+                    class="btn primary"
+                    onclick="showToast('Add Product form opened')"
+                >
+                    ＋ Add Product
+                </button>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="filter-row">
+
+                <button class="filter active">
+                    All Products <b>1,248</b>
+                </button>
+
+                <button class="filter">
+                    Healthy <b>976</b>
+                </button>
+
+                <button class="filter">
+                    Low Stock <b>200</b>
+                </button>
+
+                <button class="filter">
+                    Critical <b>72</b>
+                </button>
+
+            </div>
+
+
+            <!-- ================= INVENTORY TABLE ================= -->
+
+            <div class="panel">
+
+                <table id="inventoryTable">
+
+                    <thead>
+
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Stock</th>
+                            <th>Reorder Level</th>
+                            <th>Unit Price</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+                                <b>Wireless Mouse</b>
+                                <small>SKU: WM-001</small>
+                            </td>
+
+                            <td>
+                                Accessories
+                            </td>
+
+                            <td>
+                                120
+                            </td>
+
+                            <td>
+                                30
+                            </td>
+
+                            <td>
+                                $25
+                            </td>
+
+                            <td>
+                                <span class="tag success">
+                                    In Stock
+                                </span>
+                            </td>
+
+                            <td>
+                                ⋮
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                <b>Keyboard Pro</b>
+                                <small>SKU: KP-002</small>
+                            </td>
+
+                            <td>
+                                Accessories
+                            </td>
+
+                            <td>
+                                18
+                            </td>
+
+                            <td>
+                                25
+                            </td>
+
+                            <td>
+                                $65
+                            </td>
+
+                            <td>
+                                <span class="tag warning">
+                                    Low Stock
+                                </span>
+                            </td>
+
+                            <td>
+                                ⋮
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                <b>USB-C Hub</b>
+                                <small>SKU: UH-003</small>
+                            </td>
+
+                            <td>
+                                Electronics
+                            </td>
+
+                            <td>
+                                7
+                            </td>
+
+                            <td>
+                                15
+                            </td>
+
+                            <td>
+                                $39
+                            </td>
+
+                            <td>
+                                <span class="tag danger">
+                                    Critical
+                                </span>
+                            </td>
+
+                            <td>
+                                ⋮
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                <b>Laptop Stand</b>
+                                <small>SKU: LS-004</small>
+                            </td>
+
+                            <td>
+                                Office
+                            </td>
+
+                            <td>
+                                84
+                            </td>
+
+                            <td>
+                                20
+                            </td>
+
+                            <td>
+                                $45
+                            </td>
+
+                            <td>
+                                <span class="tag success">
+                                    In Stock
+                                </span>
+                            </td>
+
+                            <td>
+                                ⋮
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                <b>Webcam HD</b>
+                                <small>SKU: WC-005</small>
+                            </td>
+
+                            <td>
+                                Electronics
+                            </td>
+
+                            <td>
+                                42
+                            </td>
+
+                            <td>
+                                20
+                            </td>
+
+                            <td>
+                                $79
+                            </td>
+
+                            <td>
+                                <span class="tag success">
+                                    In Stock
+                                </span>
+                            </td>
+
+                            <td>
+                                ⋮
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            © 2026 SmartStock · Smart Inventory Forecasting System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{% static 'js/app.js' %}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="{% static 'js/magic-bento.js' %}"></script>
+<script src="{% static 'js/inventory.js' %}"></script>
+
+
+</body>
+
+</html>

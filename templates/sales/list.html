@@ -1,0 +1,54 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block page_title %}Sales{% endblock %}
+
+{% block dashboard_content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <div>
+        <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">Sales</h2>
+        <p style="color: var(--text-gray);">Track all your sales transactions</p>
+    </div>
+    <a href="{% url 'sales:create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Record Sale
+    </a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Customer</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sale in sales %}
+            <tr>
+                <td>{{ sale.product.product_name }}</td>
+                <td>{{ sale.quantity }}</td>
+                <td>₹{{ sale.selling_price }}</td>
+                <td>₹{{ sale.get_total_amount|floatformat:2 }}</td>
+                <td>{{ sale.customer|default:"-" }}</td>
+                <td>{{ sale.sale_date }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="bi bi-cart-x"></i></div>
+                        <div class="empty-state-title">No Sales Yet</div>
+                        <div class="empty-state-text">Record your first sale to start tracking.</div>
+                        <a href="{% url 'sales:create' %}" class="btn btn-primary">Record Sale</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

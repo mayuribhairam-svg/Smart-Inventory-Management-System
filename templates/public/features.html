@@ -1,0 +1,47 @@
+{% extends 'public_base.html' %}
+
+{% block title %}Features - SmartStock{% endblock %}
+
+{% block public_content %}
+<section class="features" style="padding-top: 8rem;">
+    <div class="container">
+        <div class="section-header">
+            <h1 class="section-title">Powerful Features</h1>
+            <p class="section-subtitle">Everything you need to manage inventory efficiently</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-eye"></i></div>
+                <h3 class="feature-title">Real-Time Tracking</h3>
+                <p class="feature-description">Monitor inventory levels in real-time with automatic updates on every sale and purchase.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-bell"></i></div>
+                <h3 class="feature-title">Smart Alerts</h3>
+                <p class="feature-description">Get notified when products reach low stock levels or run out completely.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-graph-up"></i></div>
+                <h3 class="feature-title">Demand Forecasting</h3>
+                <p class="feature-description">Predict future inventory needs based on historical sales patterns.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-robot"></i></div>
+                <h3 class="feature-title">AI Assistant</h3>
+                <p class="feature-description">Ask questions in natural language and get instant insights about your inventory.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-bar-chart"></i></div>
+                <h3 class="feature-title">Advanced Analytics</h3>
+                <p class="feature-description">Visualize inventory performance with interactive charts and reports.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+                <h3 class="feature-title">Multi-Tenant Security</h3>
+                <p class="feature-description">Your data is completely isolated and secure with company-level access control.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

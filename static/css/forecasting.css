@@ -1,0 +1,30 @@
+/* ========== FORECASTING (photo banner) ========== */
+.forecast-hero{
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+  border-radius: var(--radius); padding: 34px 32px; margin-bottom: 22px; color: #fff;
+}
+.forecast-hero::before{ content: ""; position: absolute; inset: 0; background-image: var(--img-shelves); background-size: cover; background-position: center; }
+.forecast-hero::after{ content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(0,0,0,0.88), rgba(37,99,235,0.55)); }
+.forecast-hero > *{ position: relative; z-index: 1; }
+.forecast-hero .pill{ background: rgba(255,255,255,0.2); color: #fff; }
+.forecast-hero h2{ color: #fff; font-size: 26px; margin: 10px 0 8px; }
+.forecast-hero p{ color: rgba(255,255,255,0.88); max-width: 420px; font-size: 14.5px; }
+.model-status{ text-align: right; font-weight: 700; font-size: 14px; }
+.model-status small{ display: block; font-weight: 500; color: rgba(255,255,255,0.78); font-size: 12px; margin-top: 4px; }
+
+.forecast-controls{ display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+.forecast-controls label{ display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+.forecast-controls select{ padding: 11px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--surface-soft); font-family: inherit; font-size: 14.5px; min-width: 200px; }
+
+.grid-2{ display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; }
+.forecast-chart{ color: var(--emerald); }
+.forecast-chart svg polyline{ stroke-dasharray: 1000; animation: drawLine 1.6s ease forwards; }
+.chart-labels{ display: flex; justify-content: space-between; font-size: 12px; color: var(--text-faint); margin-top: 8px; }
+.forecast-number{ font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--emerald); margin: 6px 0; }
+.forecast-number small{ font-size: 16px; color: var(--text-muted); font-weight: 500; }
+.muted{ color: var(--text-muted); font-size: 14px; }
+.summary-list{ display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+.summary-list span{ display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); }
+.summary-list b{ color: var(--text); font-family: var(--font-display); font-weight: 600; }
+.summary-list b.up{ color: var(--green); }

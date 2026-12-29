@@ -1,0 +1,105 @@
+╔════════════════════════════════════════════════════════════════╗
+║           SMARTSTOCK - QUICK START INSTRUCTIONS               ║
+╔════════════════════════════════════════════════════════════════╗
+
+OPTION 1: FASTEST WAY (Double-click)
+═══════════════════════════════════════════════════════════════
+
+1. Double-click: START_PROJECT.bat
+   → This will setup everything and start the server automatically!
+
+═══════════════════════════════════════════════════════════════
+
+OPTION 2: MANUAL SETUP (Command Line)
+═══════════════════════════════════════════════════════════════
+
+Open Command Prompt in this folder and run:
+
+1. pip install -r requirements.txt
+
+2. python quick_setup.py
+
+3. python manage.py runserver
+
+═══════════════════════════════════════════════════════════════
+
+AFTER SETUP:
+═══════════════════════════════════════════════════════════════
+
+1. Open browser: http://127.0.0.1:8000/
+
+2. Login with:
+   Email: demo@smartstock.com
+   Password: demo123
+
+3. Explore the system:
+   - Dashboard with metrics
+   - Products (3 sample products included)
+   - Sales & Purchases
+   - Forecasting
+   - AI Assistant
+
+═══════════════════════════════════════════════════════════════
+
+ADMIN PANEL:
+═══════════════════════════════════════════════════════════════
+
+URL: http://127.0.0.1:8000/admin/
+
+Credentials:
+   Username: admin
+   Password: admin123
+
+═══════════════════════════════════════════════════════════════
+
+SAMPLE DATA INCLUDED:
+═══════════════════════════════════════════════════════════════
+
+✓ Demo user account
+✓ Demo company: "Demo Electronics Store"
+✓ 3 Sample products:
+  - Laptop Pro (25 units - Healthy)
+  - Wireless Mouse (8 units - Low Stock)
+  - USB Keyboard (3 units - Critical)
+
+═══════════════════════════════════════════════════════════════
+
+FEATURES TO TRY:
+═══════════════════════════════════════════════════════════════
+
+1. Dashboard
+   → View all metrics and stock health
+
+2. Products
+   → Add new products or edit existing ones
+
+3. Record a Sale
+   → Go to Sales → Record Sale
+   → Watch stock auto-decrease
+
+4. Record a Purchase
+   → Go to Purchases → Record Purchase
+   → Watch stock auto-increase
+
+5. AI Assistant
+   → Ask: "Which products are low in stock?"
+   → Ask: "What is my inventory value?"
+
+6. Forecasting
+   → View demand predictions
+   → See stockout date estimates
+
+═══════════════════════════════════════════════════════════════
+
+NEED HELP?
+═══════════════════════════════════════════════════════════════
+
+Check:
+- README.md (Detailed documentation)
+- SETUP_GUIDE.txt (Setup instructions)
+
+═══════════════════════════════════════════════════════════════
+
+ENJOY SmartStock! 🚀
+
+═══════════════════════════════════════════════════════════════

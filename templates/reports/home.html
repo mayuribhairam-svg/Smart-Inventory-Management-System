@@ -1,0 +1,50 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block page_title %}Reports{% endblock %}
+
+{% block dashboard_content %}
+<h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 2rem;">Reports & Analytics</h2>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+    <a href="{% url 'dashboard:inventory_report' %}" class="card" style="text-decoration: none; color: inherit;">
+        <div style="text-align: center; padding: 1rem;">
+            <div style="font-size: 3rem; color: var(--primary-blue); margin-bottom: 1rem;">
+                <i class="bi bi-box-seam"></i>
+            </div>
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Inventory Report</h3>
+            <p style="color: var(--text-gray);">View all products with stock levels</p>
+        </div>
+    </a>
+    
+    <a href="{% url 'dashboard:sales_report' %}" class="card" style="text-decoration: none; color: inherit;">
+        <div style="text-align: center; padding: 1rem;">
+            <div style="font-size: 3rem; color: var(--success-green); margin-bottom: 1rem;">
+                <i class="bi bi-cart-check"></i>
+            </div>
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Sales Report</h3>
+            <p style="color: var(--text-gray);">View all sales transactions</p>
+        </div>
+    </a>
+    
+    <a href="{% url 'dashboard:purchase_report' %}" class="card" style="text-decoration: none; color: inherit;">
+        <div style="text-align: center; padding: 1rem;">
+            <div style="font-size: 3rem; color: var(--primary-blue); margin-bottom: 1rem;">
+                <i class="bi bi-cart-plus"></i>
+            </div>
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Purchase Report</h3>
+            <p style="color: var(--text-gray);">View all purchase transactions</p>
+        </div>
+    </a>
+    
+    <a href="{% url 'dashboard:low_stock_report' %}" class="card" style="text-decoration: none; color: inherit;">
+        <div style="text-align: center; padding: 1rem;">
+            <div style="font-size: 3rem; color: var(--warning-orange); margin-bottom: 1rem;">
+                <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Low Stock Report</h3>
+            <p style="color: var(--text-gray);">Products requiring attention</p>
+        </div>
+    </a>
+</div>
+{% endblock %}

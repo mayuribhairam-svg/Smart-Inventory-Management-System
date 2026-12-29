@@ -1,0 +1,55 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block dashboard_content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2 style="font-size: 1.5rem; font-weight: 600;">{{ title }}</h2>
+    <a href="{% url 'dashboard:export_inventory' %}" class="btn btn-primary">
+        <i class="bi bi-download"></i> Export CSV
+    </a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>SKU</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Current Stock</th>
+                <th>Min Stock</th>
+                <th>Price</th>
+                <th>Value</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.product_code }}</td>
+                <td><strong>{{ product.product_name }}</strong></td>
+                <td>{{ product.category.name|default:"-" }}</td>
+                <td style="font-weight: 600;">{{ product.current_quantity }}</td>
+                <td>{{ product.minimum_quantity }}</td>
+                <td>₹{{ product.selling_price }}</td>
+                <td>₹{{ product.current_quantity|mul:product.selling_price|floatformat:2 }}</td>
+                <td>
+                    {% with status=product.get_stock_status %}
+                    <span class="badge badge-{% if status == 'healthy' %}success{% elif status == 'low_stock' %}warning{% elif status == 'critical' %}critical{% elif status == 'out_of_stock' %}danger{% else %}info{% endif %}">
+                        {{ status|title }}
+                    </span>
+                    {% endwith %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" style="text-align: center; padding: 2rem;">No products found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

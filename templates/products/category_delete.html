@@ -1,0 +1,44 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block page_title %}Delete Category{% endblock %}
+
+{% block dashboard_content %}
+<div class="form-container" style="max-width: 600px; margin: 0 auto;">
+    <div class="card" style="text-align: center; padding: 3rem 2rem;">
+        <div style="font-size: 4rem; color: var(--danger-red); margin-bottom: 1.5rem;">
+            <i class="bi bi-exclamation-triangle"></i>
+        </div>
+        
+        <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: 1rem;">Delete Category?</h2>
+        
+        <p style="color: var(--text-gray); margin-bottom: 0.5rem;">
+            Are you sure you want to delete the category:
+        </p>
+        <p style="font-size: 1.25rem; font-weight: 600; color: var(--navy); margin-bottom: 1.5rem;">
+            "{{ category.name }}"
+        </p>
+        
+        {% if category.products.count > 0 %}
+        <div style="background: #FEF3C7; border: 1px solid #F59E0B; border-radius: 8px; padding: 1rem; margin-bottom: 2rem;">
+            <p style="color: #92400E; margin: 0;">
+                <i class="bi bi-info-circle"></i>
+                This category has <strong>{{ category.products.count }} product(s)</strong>. They will be moved to "Uncategorized".
+            </p>
+        </div>
+        {% endif %}
+        
+        <form method="post" style="display: inline-flex; gap: 1rem; justify-content: center;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash"></i>
+                Yes, Delete
+            </button>
+            <a href="{% url 'products:category_list' %}" class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i>
+                Cancel
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}

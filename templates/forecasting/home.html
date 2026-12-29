@@ -1,0 +1,62 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block page_title %}Forecasting{% endblock %}
+
+{% block dashboard_content %}
+<div style="margin-bottom: 2rem;">
+    <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">Demand Forecasting</h2>
+    <p style="color: var(--text-gray);">Predict future inventory needs based on sales history</p>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Current Stock</th>
+                <th>Daily Velocity</th>
+                <th>7-Day Forecast</th>
+                <th>30-Day Forecast</th>
+                <th>Stockout Date</th>
+                <th>Recommended Purchase</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for data in forecast_data %}
+            <tr>
+                <td>{{ data.product.product_name }}</td>
+                <td style="font-weight: 600;">{{ data.product.current_quantity }}</td>
+                <td>{{ data.velocity|floatformat:1 }} units/day</td>
+                <td>{{ data.forecast_7|floatformat:0 }} units</td>
+                <td>{{ data.forecast_30|floatformat:0 }} units</td>
+                <td>
+                    {% if data.stockout_date %}
+                        {{ data.stockout_date }}
+                    {% else %}
+                        <span style="color: var(--text-gray);">-</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if data.recommended_qty > 0 %}
+                        <span style="font-weight: 600; color: var(--warning-orange);">{{ data.recommended_qty }} units</span>
+                    {% else %}
+                        <span style="color: var(--success-green);">Sufficient</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="bi bi-graph-up"></i></div>
+                        <div class="empty-state-title">No Data Available</div>
+                        <div class="empty-state-text">Add products and record sales to generate forecasts.</div>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

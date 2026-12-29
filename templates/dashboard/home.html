@@ -1,0 +1,134 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block dashboard_content %}
+<!-- Page Header matching Products page style -->
+<div style="margin-bottom: 2rem;">
+    <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">Dashboard</h2>
+    <p style="color: #64748b;">Overview of your inventory management system</p>
+</div>
+
+<!-- Metrics Grid with Colored Cards -->
+<div class="stats-grid">
+    <div class="stat-card blue">
+        <div class="stat-icon">📦</div>
+        <span>Total Products</span>
+        <strong>{{ metrics.total_products }}</strong>
+        <small class="up">↑ Active Items</small>
+    </div>
+    
+    <div class="stat-card green">
+        <div class="stat-icon">📊</div>
+        <span>Inventory Units</span>
+        <strong>{{ metrics.total_inventory_units }}</strong>
+        <small class="up">↑ In Stock</small>
+    </div>
+    
+    <div class="stat-card orange">
+        <div class="stat-icon">⚠️</div>
+        <span>Low Stock</span>
+        <strong>{{ metrics.low_stock_count }}</strong>
+        <small class="down">Needs Attention</small>
+    </div>
+    
+    <div class="stat-card purple">
+        <div class="stat-icon">💰</div>
+        <span>Today's Sales</span>
+        <strong>₹{{ metrics.today_sales_amount|floatformat:0 }}</strong>
+        <small class="up">↑ Revenue</small>
+    </div>
+</div>
+
+<!-- Secondary Metrics -->
+<div class="stats-grid" style="margin-bottom: 2rem;">
+    <div class="stat-card blue">
+        <div class="stat-icon">🛒</div>
+        <span>Today's Orders</span>
+        <strong>{{ metrics.today_orders_count }}</strong>
+        <small class="up">↑ Transactions</small>
+    </div>
+    
+    <div class="stat-card green">
+        <div class="stat-icon">💵</div>
+        <span>Inventory Value</span>
+        <strong>₹{{ metrics.inventory_value|floatformat:0 }}</strong>
+        <small class="up">↑ Total Worth</small>
+    </div>
+    
+    <div class="stat-card red">
+        <div class="stat-icon">📭</div>
+        <span>Out of Stock</span>
+        <strong>{{ metrics.out_of_stock_count }}</strong>
+        <small class="down">Restock Needed</small>
+    </div>
+    
+    <div class="stat-card purple">
+        <div class="stat-icon">📅</div>
+        <span>Days Coverage</span>
+        <strong>{{ metrics.estimated_stock_coverage|floatformat:0 }}</strong>
+        <small class="up">↑ Estimated</small>
+    </div>
+</div>
+
+<!-- Inventory Health Card -->
+<div class="card" style="margin-bottom: 2rem;">
+    <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 1.5rem;">Inventory Health</h3>
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem;">
+        <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: 700; color: #10b981;">{{ inventory_health.healthy }}</div>
+            <div style="font-size: 0.875rem; color: #64748b; margin-top: 0.5rem;">Healthy</div>
+        </div>
+        <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: 700; color: #f59e0b;">{{ inventory_health.low_stock }}</div>
+            <div style="font-size: 0.875rem; color: #64748b; margin-top: 0.5rem;">Low Stock</div>
+        </div>
+        <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: 700; color: #f97316;">{{ inventory_health.critical }}</div>
+            <div style="font-size: 0.875rem; color: #64748b; margin-top: 0.5rem;">Critical</div>
+        </div>
+        <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: 700; color: #ef4444;">{{ inventory_health.out_of_stock }}</div>
+            <div style="font-size: 0.875rem; color: #64748b; margin-top: 0.5rem;">Out of Stock</div>
+        </div>
+        <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: 700; color: #3B82F6;">{{ inventory_health.overstocked }}</div>
+            <div style="font-size: 0.875rem; color: #64748b; margin-top: 0.5rem;">Overstocked</div>
+        </div>
+    </div>
+</div>
+
+<!-- Stock Availability Table -->
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h3 style="font-size: 1.125rem; font-weight: 600;">Stock Availability</h3>
+        <a href="{% url 'products:list' %}" class="btn btn-secondary btn-sm">View All Products</a>
+    </div>
+    
+    {% for item in stock_availability %}
+    <div style="margin-bottom: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <span style="font-weight: 600;">{{ item.product.product_name }}</span>
+            <span class="badge badge-{{ item.status }}">{{ item.status|title }}</span>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar {{ item.status }}" style="width: {{ item.percentage }}%;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 0.25rem; font-size: 0.75rem; color: #64748b;">
+            <span>{{ item.product.current_quantity }} / {{ item.product.maximum_quantity }} units</span>
+            <span>{{ item.percentage|floatformat:0 }}%</span>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <div class="empty-state-icon"><i class="bi bi-inbox"></i></div>
+        <div class="empty-state-title">No Products Yet</div>
+        <div class="empty-state-text">Add your first product to start tracking inventory.</div>
+        <a href="{% url 'products:create' %}" class="btn btn-primary">Add Product</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

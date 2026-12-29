@@ -1,0 +1,412 @@
+
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile & Settings | SmartStock</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magic-bento.css' %}">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <nav class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">📦</span>
+            <span>SmartStock</span>
+        </div>
+
+
+        <div class="nav-title">
+            MAIN MENU
+        </div>
+
+
+        <a href="{% url 'dashboard' %}" data-page="dashboard">
+            ▦ <span>Dashboard</span>
+        </a>
+
+
+        <a href="{% url 'inventory' %}" data-page="inventory">
+            ▤ <span>Inventory</span>
+        </a>
+
+
+        <a href="{% url 'sales' %}" data-page="sales">
+            ↗ <span>Sales</span>
+        </a>
+
+
+        <a href="{% url 'forecasting' %}" data-page="forecasting">
+            ◒ <span>Forecasting</span>
+        </a>
+
+
+        <a href="{% url 'alerts' %}" data-page="alerts">
+            ⚠ <span>Reorder Alerts</span>
+            <b class="badge">12</b>
+        </a>
+
+
+        <a href="{% url 'reports' %}" data-page="reports">
+            ▥ <span>Reports</span>
+        </a>
+
+
+        <div class="nav-title">
+            ACCOUNT
+        </div>
+
+
+        <a href="{% url 'profile' %}" data-page="profile">
+            ◉ <span>Profile & Settings</span>
+        </a>
+
+
+        <a href="{% url 'login' %}">
+            ↩ <span>Logout</span>
+        </a>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <button class="menu-btn" onclick="toggleSidebar()">
+                ☰
+            </button>
+
+
+            <div>
+
+                <div class="page-kicker">
+                    SMART INVENTORY FORECASTING
+                </div>
+
+                <h1>
+                    Profile & Settings
+                </h1>
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <button
+                    class="icon-btn"
+                    onclick="showToast('No new notifications')"
+                >
+                    🔔
+                </button>
+
+
+                <div class="avatar">
+
+                    <img
+                        id="topUserPhoto"
+                        src="https://via.placeholder.com/45"
+                        alt="Profile Photo"
+                        style="
+                            width:45px;
+                            height:45px;
+                            border-radius:50%;
+                            object-fit:cover;
+                            display:block;
+                        "
+                    >
+
+                </div>
+
+
+                <div class="user-name">
+
+                    <span id="topUserName">
+                        Admin User
+                    </span>
+
+                    <br>
+
+                    <small id="topUserRole">
+                        Administrator
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="content">
+
+
+            <!-- PROFILE CARD -->
+
+            <div class="panel profile-card">
+
+                <img
+                    id="previewPhoto"
+                    src="https://via.placeholder.com/90"
+                    alt="Profile Photo"
+                    style="
+                        width:90px;
+                        height:90px;
+                        border-radius:50%;
+                        object-fit:cover;
+                    "
+                >
+
+
+                <h2 id="profileNameDisplay">
+                    Admin User
+                </h2>
+
+
+                <p
+                    class="muted"
+                    id="profileRoleDisplay"
+                >
+                    Administrator
+                </p>
+
+
+                <input
+                    type="file"
+                    id="photoInput"
+                    accept="image/*"
+                    style="display:none;"
+                >
+
+
+                <button
+                    class="btn secondary"
+                    onclick="document.getElementById('photoInput').click()"
+                >
+                    Change Photo
+                </button>
+
+            </div>
+
+
+            <!-- PROFILE INFORMATION -->
+
+            <div class="panel">
+
+
+                <div class="panel-head">
+
+                    <div>
+
+                        <h3>
+                            Profile Information
+                        </h3>
+
+                        <p>
+                            Update your account details.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="btn primary"
+                        onclick="saveProfile()"
+                    >
+                        Save Changes
+                    </button>
+
+                </div>
+
+
+                <!-- FORM -->
+
+                <div class="two-col form-grid">
+
+
+                    <div>
+
+                        <label>
+                            Full Name
+                        </label>
+
+                        <input
+                            id="nameInput"
+                            value="Admin User"
+                            type="text"
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label>
+                            Email
+                        </label>
+
+                        <input
+                            id="emailInput"
+                            value="admin@example.com"
+                            type="email"
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label>
+                            Phone
+                        </label>
+
+                        <input
+                            id="phoneInput"
+                            value="+1 555 010 2026"
+                            type="text"
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label>
+                            Role
+                        </label>
+
+                        <select id="roleInput">
+
+                            <option value="Administrator">
+                                Administrator
+                            </option>
+
+                            <option value="Manager">
+                                Manager
+                            </option>
+
+                            <option value="Staff">
+                                Staff
+                            </option>
+
+                            <option value="Viewer">
+                                Viewer
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- PREFERENCES -->
+
+                <h3>
+                    Preferences
+                </h3>
+
+
+                <label class="switch-row">
+
+                    Email notifications
+
+                    <input
+                        type="checkbox"
+                        id="emailNotifications"
+                        checked
+                    >
+
+                    <span class="switch"></span>
+
+                </label>
+
+
+                <label class="switch-row">
+
+                    Low-stock alerts
+
+                    <input
+                        type="checkbox"
+                        id="lowStockAlerts"
+                        checked
+                    >
+
+                    <span class="switch"></span>
+
+                </label>
+
+
+                <label class="switch-row">
+
+                    Weekly reports
+
+                    <input
+                        type="checkbox"
+                        id="weeklyReports"
+                    >
+
+                    <span class="switch"></span>
+
+                </label>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            © 2026 SmartStock · Smart Inventory Forecasting System
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{% static 'js/app.js' %}"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script src="{% static 'js/magic-bento.js' %}"></script>
+
+<script src="{% static 'js/profile.js' %}"></script>
+
+
+</body>
+
+</html>
+

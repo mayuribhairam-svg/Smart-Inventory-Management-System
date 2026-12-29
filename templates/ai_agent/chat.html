@@ -1,0 +1,111 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block page_title %}AI Assistant{% endblock %}
+
+{% block dashboard_content %}
+<div style="display: grid; grid-template-columns: 1fr 300px; gap: 2rem; height: calc(100vh - 200px);">
+    <!-- Chat Area -->
+    <div class="card" style="display: flex; flex-direction: column;">
+        <h3 style="margin-bottom: 1.5rem; font-size: 1.25rem; font-weight: 600;">
+            <i class="bi bi-robot"></i> AI Inventory Assistant
+        </h3>
+        
+        <div id="chatMessages" style="flex: 1; overflow-y: auto; margin-bottom: 1.5rem; padding: 1rem; background: var(--very-light-blue); border-radius: var(--radius-md);">
+            <div style="text-align: center; padding: 2rem; color: var(--text-gray);">
+                <i class="bi bi-robot" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <p>Ask me anything about your inventory!</p>
+            </div>
+        </div>
+        
+        <div>
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <button class="btn btn-secondary btn-sm" onclick="sendSuggestedQuery('Which products are low in stock?')">Low Stock Products</button>
+                <button class="btn btn-secondary btn-sm" onclick="sendSuggestedQuery('What is my inventory value?')">Inventory Value</button>
+                <button class="btn btn-secondary btn-sm" onclick="sendSuggestedQuery('Which product sold the most?')">Top Selling</button>
+                <button class="btn btn-secondary btn-sm" onclick="sendSuggestedQuery('Which products should I restock?')">Restock Recommendations</button>
+            </div>
+            
+            <form id="chatForm" style="display: flex; gap: 1rem;">
+                <input type="text" id="queryInput" class="form-control" placeholder="Ask anything about your inventory..." style="flex: 1;">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send"></i> Send
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Insights Sidebar -->
+    <div class="card">
+        <h4 style="margin-bottom: 1.5rem; font-size: 1rem; font-weight: 600;">Inventory Insights</h4>
+        
+        <div style="margin-bottom: 1.5rem;">
+            <div style="font-size: 2rem; font-weight: 700; color: var(--warning-orange);">{{ low_stock_count }}</div>
+            <div style="font-size: 0.875rem; color: var(--text-gray);">Products Low in Stock</div>
+        </div>
+        
+        <div style="margin-bottom: 1.5rem;">
+            <div style="font-size: 2rem; font-weight: 700; color: var(--danger-red);">{{ out_of_stock_count }}</div>
+            <div style="font-size: 0.875rem; color: var(--text-gray);">Out of Stock Products</div>
+        </div>
+    </div>
+</div>
+
+<script>
+const chatMessages = document.getElementById('chatMessages');
+const chatForm = document.getElementById('chatForm');
+const queryInput = document.getElementById('queryInput');
+
+chatForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const query = queryInput.value.trim();
+    if (!query) return;
+    
+    addMessage(query, 'user');
+    queryInput.value = '';
+    
+    try {
+        const response = await fetch('{% url "ai_agent:query" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ query })
+        });
+        
+        const data = await response.json();
+        addMessage(data.message, 'assistant');
+    } catch (error) {
+        addMessage('Sorry, something went wrong. Please try again.', 'assistant');
+    }
+});
+
+function addMessage(text, sender) {
+    const messageDiv = document.createElement('div');
+    messageDiv.style.marginBottom = '1rem';
+    messageDiv.style.padding = '1rem';
+    messageDiv.style.borderRadius = 'var(--radius-md)';
+    
+    if (sender === 'user') {
+        messageDiv.style.background = 'var(--primary-blue)';
+        messageDiv.style.color = 'white';
+        messageDiv.style.marginLeft = '3rem';
+        messageDiv.style.textAlign = 'right';
+    } else {
+        messageDiv.style.background = 'white';
+        messageDiv.style.marginRight = '3rem';
+    }
+    
+    messageDiv.textContent = text;
+    messageDiv.style.whiteSpace = 'pre-wrap';
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function sendSuggestedQuery(query) {
+    queryInput.value = query;
+    chatForm.dispatchEvent(new Event('submit'));
+}
+</script>
+{% endblock %}

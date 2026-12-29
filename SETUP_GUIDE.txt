@@ -1,0 +1,116 @@
+================================
+SMARTSTOCK SETUP GUIDE
+================================
+
+QUICK START (Windows):
+---------------------
+
+1. Open Command Prompt or PowerShell in this folder:
+   cd "d:\Smart Inventory Django"
+
+2. Create virtual environment (first time only):
+   python -m venv venv
+
+3. Activate virtual environment:
+   venv\Scripts\activate
+
+4. Install dependencies (first time only):
+   pip install -r requirements.txt
+
+5. Run migrations (first time only):
+   python manage.py makemigrations
+   python manage.py migrate
+
+6. Create admin user (first time only):
+   python manage.py createsuperuser
+   - Enter username (email)
+   - Enter password
+
+7. Start the server:
+   python manage.py runserver
+
+8. Open browser and go to:
+   http://127.0.0.1:8000/
+
+================================
+ALTERNATIVE: Use Batch Files
+================================
+
+For easier setup, just double-click:
+
+1. run_migrations.bat  (First time setup - creates database)
+2. run_server.bat      (Starts the development server)
+
+================================
+FIRST TIME USAGE
+================================
+
+1. Go to http://127.0.0.1:8000/
+2. Click "Get Started" or "Register"
+3. Fill in your account details
+4. Complete company setup
+5. Add your first product
+6. Start managing inventory!
+
+================================
+KEY FEATURES TO TRY
+================================
+
+Dashboard:
+- View real-time inventory metrics
+- See stock health distribution
+- Monitor low stock alerts
+
+Products:
+- Add new products with pricing
+- Set minimum and maximum stock levels
+- Track current inventory
+
+Sales:
+- Record sales transactions
+- Automatic stock deduction
+- Sales history tracking
+
+Purchases:
+- Record purchase orders
+- Automatic stock increment
+- Purchase history tracking
+
+Forecasting:
+- View demand predictions
+- See stockout date estimates
+- Get purchase recommendations
+
+AI Assistant:
+- Ask: "Which products are low in stock?"
+- Ask: "What is my inventory value?"
+- Ask: "Which product sold the most?"
+- Ask: "What should I restock today?"
+
+================================
+ADMIN PANEL
+================================
+
+Access: http://127.0.0.1:8000/admin/
+Use your superuser credentials
+
+================================
+PROJECT STRUCTURE
+================================
+
+All built with:
+- Django 5.0+ (Python web framework)
+- SQLite database (can upgrade to PostgreSQL)
+- Bootstrap Icons for UI
+- Modern responsive design
+- Company-level multi-tenancy
+- AI-powered insights
+
+================================
+NEED HELP?
+================================
+
+Check README.md for detailed documentation
+All features are production-ready and secure
+
+================================

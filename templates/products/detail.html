@@ -1,0 +1,108 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block page_title %}{{ product.product_name }}{% endblock %}
+
+{% block dashboard_content %}
+<div style="margin-bottom: 2rem;">
+    <a href="{% url 'products:list' %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Products
+    </a>
+</div>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+    <div>
+        <div class="card" style="margin-bottom: 2rem;">
+            <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">{{ product.product_name }}</h2>
+            <p style="color: var(--text-gray);">{{ product.description }}</p>
+            
+            <div style="margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div>
+                    <div style="color: var(--text-gray); font-size: 0.875rem; margin-bottom: 0.25rem;">SKU</div>
+                    <div style="font-weight: 600;">{{ product.product_code }}</div>
+                </div>
+                <div>
+                    <div style="color: var(--text-gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Category</div>
+                    <div style="font-weight: 600;">{{ product.category.name|default:"-" }}</div>
+                </div>
+                <div>
+                    <div style="color: var(--text-gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Unit</div>
+                    <div style="font-weight: 600;">{{ product.get_unit_display }}</div>
+                </div>
+                <div>
+                    <div style="color: var(--text-gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Status</div>
+                    <span class="badge badge-{% if stock_status == 'healthy' %}success{% elif stock_status == 'low_stock' %}warning{% elif stock_status == 'critical' %}critical{% elif stock_status == 'out_of_stock' %}danger{% else %}info{% endif %}">
+                        {{ stock_status|title }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem;">Pricing Information</h3>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;">
+                <div>
+                    <div style="color: var(--text-gray); font-size: 0.875rem;">Purchase Price</div>
+                    <div style="font-size: 1.5rem; font-weight: 700;">₹{{ product.purchase_price }}</div>
+                </div>
+                <div>
+                    <div style="color: var(--text-gray); font-size: 0.875rem;">Selling Price</div>
+                    <div style="font-size: 1.5rem; font-weight: 700;">₹{{ product.selling_price }}</div>
+                </div>
+                <div>
+                    <div style="color: var(--text-gray); font-size: 0.875rem;">MRP</div>
+                    <div style="font-size: 1.5rem; font-weight: 700;">₹{{ product.mrp }}</div>
+                </div>
+                <div>
+                    <div style="color: var(--text-gray); font-size: 0.875rem;">Discount</div>
+                    <div style="font-size: 1.5rem; font-weight: 700;">{{ product.discount }}%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem;">Current Stock</h3>
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--primary-blue);">{{ product.current_quantity }}</div>
+                <div style="color: var(--text-gray);">{{ product.get_unit_display }}</div>
+            </div>
+            
+            <div class="progress-bar-container" style="margin-bottom: 0.5rem;">
+                <div class="progress-bar {{ stock_status }}" style="width: {{ stock_percentage }}%;"></div>
+            </div>
+            <div style="text-align: center; font-size: 0.875rem; color: var(--text-gray);">
+                {{ stock_percentage|floatformat:0 }}% of Maximum
+            </div>
+            
+            <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span style="color: var(--text-gray);">Minimum</span>
+                    <span style="font-weight: 600;">{{ product.minimum_quantity }}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span style="color: var(--text-gray);">Buffer</span>
+                    <span style="font-weight: 600;">{{ product.buffer_quantity }}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-gray);">Maximum</span>
+                    <span style="font-weight: 600;">{{ product.maximum_quantity }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <a href="{% url 'products:edit' product.pk %}" class="btn btn-primary" style="width: 100%;">
+                <i class="bi bi-pencil"></i> Edit Product
+            </a>
+            <a href="{% url 'sales:create' %}" class="btn btn-success" style="width: 100%;">
+                <i class="bi bi-cart-check"></i> Record Sale
+            </a>
+            <a href="{% url 'purchases:create' %}" class="btn btn-secondary" style="width: 100%;">
+                <i class="bi bi-cart-plus"></i> Record Purchase
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+Product_ID,Product_Name,Category,Quantity,Price,Stock_Status,Recommendation
+P001,Laptop,Electronics,20,50000,MODERATE,MONITOR STOCK
+P002,Mouse,Electronics,50,500,HEALTHY,STOCK HEALTHY
+P003,Keyboard,Electronics,30,1000,HEALTHY,STOCK HEALTHY
+P004,Mobile,Electronics,15,20000,MODERATE,MONITOR STOCK
+P005,Printer,Electronics,10,8000,LOW,REORDER SOON

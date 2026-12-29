@@ -1,0 +1,50 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block dashboard_content %}
+<h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 2rem;">{{ title }}</h2>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Current Stock</th>
+                <th>Min Stock</th>
+                <th>Buffer Stock</th>
+                <th>Status</th>
+                <th>Action Needed</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td><strong>{{ product.product_name }}</strong></td>
+                <td style="font-weight: 600; color: var(--danger-red);">{{ product.current_quantity }}</td>
+                <td>{{ product.minimum_quantity }}</td>
+                <td>{{ product.buffer_quantity }}</td>
+                <td>
+                    {% with status=product.get_stock_status %}
+                    <span class="badge badge-{% if status == 'critical' %}critical{% elif status == 'low_stock' %}warning{% else %}danger{% endif %}">
+                        {{ status|title }}
+                    </span>
+                    {% endwith %}
+                </td>
+                <td>
+                    <a href="{% url 'purchases:create' %}" class="btn btn-sm btn-primary">Order Now</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 2rem; color: var(--success-green);">
+                    <i class="bi bi-check-circle" style="font-size: 2rem;"></i>
+                    <div style="margin-top: 1rem;">All products have sufficient stock!</div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

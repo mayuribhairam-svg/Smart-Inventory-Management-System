@@ -1,0 +1,52 @@
+{% extends 'public_base.html' %}
+
+{% block title %}Contact - SmartStock{% endblock %}
+
+{% block public_content %}
+<section class="features" style="padding-top: 8rem;">
+    <div class="container">
+        <div class="section-header">
+            <h1 class="section-title">Contact Us</h1>
+            <p class="section-subtitle">Get in touch with our team</p>
+        </div>
+        
+        <div style="max-width: 600px; margin: 0 auto;">
+            <div class="card">
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Company</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+            
+            <div style="margin-top: 3rem; text-align: center;">
+                <h3 style="margin-bottom: 1rem;">Other Ways to Reach Us</h3>
+                <p style="color: var(--text-gray);"><i class="bi bi-envelope"></i> support@smartstock.com</p>
+                <p style="color: var(--text-gray);"><i class="bi bi-telephone"></i> +91 1234567890</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

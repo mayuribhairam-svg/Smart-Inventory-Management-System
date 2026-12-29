@@ -1,0 +1,49 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard_unified.css' %}?v=4.1">
+<link rel="stylesheet" href="{% static 'css/forms.css' %}">
+{% endblock %}
+
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="form-container">
+    <div style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.75rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem;">{{ title }}</h2>
+        <p style="color: var(--text-gray);">Create a new category to organize your products</p>
+    </div>
+    
+    <form method="post" class="form-card">
+        {% csrf_token %}
+        
+        <div class="form-section">
+            <div class="form-row">
+                <div class="form-field form-row-full">
+                    <label class="form-label form-label-required">Category Name</label>
+                    <input type="text" name="name" class="form-input" value="{{ category.name|default:'' }}" placeholder="e.g., Electronics, Furniture, Groceries" required autofocus>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-field form-row-full">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-textarea" placeholder="Category description (optional)">{{ category.description|default:'' }}</textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-circle"></i>
+                {% if category.pk %}Update Category{% else %}Create Category{% endif %}
+            </button>
+            <a href="{% url 'products:category_list' %}" class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i>
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

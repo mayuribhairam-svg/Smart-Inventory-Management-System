@@ -1,0 +1,384 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Inventory - Login</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080b12;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: #111722;
+            border: 1px solid #263044;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            color: #00e5ff;
+            margin-bottom: 8px;
+        }
+
+        .logo p {
+            color: #8993a6;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d9deea;
+            font-size: 14px;
+        }
+
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 9px;
+            border: 1px solid #303b50;
+            background: #0b1019;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #00e5ff;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.2);
+        }
+
+        input::placeholder {
+            color: #687286;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 45px;
+        }
+
+        .eye {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #8993a6;
+            display: flex;
+            align-items: center;
+        }
+
+        .eye:hover {
+            color: #00e5ff;
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0 25px;
+            font-size: 13px;
+        }
+
+        .check {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0;
+            color: #9da7b8;
+            cursor: pointer;
+        }
+
+        .check input {
+            width: auto;
+            accent-color: #00e5ff;
+        }
+
+        a {
+            color: #00e5ff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .btn.primary {
+            background: #00e5ff;
+            color: #061018;
+        }
+
+        .btn.primary:hover {
+            background: #4df0ff;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+        }
+
+        .error {
+            background: rgba(255, 60, 60, 0.1);
+            border: 1px solid #ff4d4d;
+            color: #ff7777;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .signup {
+            text-align: center;
+            margin-top: 25px;
+            color: #8993a6;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #596477;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <!-- LOGO / TITLE -->
+
+            <div class="logo">
+
+                <h1>SMART INVENTORY</h1>
+
+                <p>Inventory Management System</p>
+
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+
+           <!-- ERROR MESSAGE -->
+
+{% if error %}
+
+    <div class="error">
+        {{ error }}
+    </div>
+
+{% endif %}
+
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="error">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+            <!-- LOGIN FORM -->
+
+            <form method="POST" action="{% url 'login' %}">
+
+                {% csrf_token %}
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="admin@example.com"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            name="password"
+                            placeholder="••••••••"
+                            required
+                        >
+
+
+                        <span
+                            class="eye"
+                            onmouseenter="showPasswordHover('loginPassword', this)"
+                            onmouseleave="hidePasswordHover('loginPassword', this)"
+                            onclick="togglePassword('loginPassword', this)"
+                        >
+
+                            <svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+
+                                <path
+                                    d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z">
+                                </path>
+
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="3">
+                                </circle>
+
+                            </svg>
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REMEMBER + FORGOT -->
+
+                <div class="form-row">
+
+                    <label class="check">
+
+                        <input
+                            type="checkbox"
+                            name="remember"
+                            id="remember"
+                        >
+
+                        Remember me
+
+                    </label>
+
+
+                   <a href="{% url 'forgot' %}">Forgot password?</a>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="btn primary"
+                >
+                    Login →
+                </button>
+
+            </form>
+
+
+            <!-- SIGNUP -->
+
+            <div class="signup">
+
+                Don't have an account?
+
+                <a href="{% url 'signup' %}">
+                    Create account
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer">
+            © 2026 Smart Inventory System
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+<script src="{% static 'js/app.js' %}"></script>
+<script src="{% static 'js/auth.js' %}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,164 @@
+================================================================================
+  SMART INVENTORY SYSTEM - COMPLETE SETUP INSTRUCTIONS
+================================================================================
+
+IMPORTANT: Run these batch files IN ORDER by double-clicking them:
+
+STEP 1: RUN MIGRATIONS
+-----------------------
+Double-click: 1_MIGRATE.bat
+This will create all database tables in SQLite.
+
+STEP 2: CREATE DEMO USER & COMPANY
+-----------------------------------
+Double-click: 2_SETUP.bat
+This creates:
+- User: demo@smartstock.com
+- Password: demo123
+- Company: SmartStock Demo Company
+
+STEP 3: IMPORT CSV DATA
+-----------------------
+Double-click: 3_IMPORT_CSV.bat
+This imports 20 products from:
+D:\Smart Inventory Django\smartstock-dark-neon-magic-bento\Smart_inventory_Backend\Dataset\retail_store_inventory_project.csv
+
+Products will be created with:
+- Product IDs (P0001 - P0020)
+- Categories: Groceries, Toys, Electronics, Furniture, Clothing
+- Stock levels, prices, and descriptions
+
+STEP 4: START SERVER
+--------------------
+Double-click: 4_RUN_SERVER.bat
+Server will start at: http://127.0.0.1:8000/
+
+================================================================================
+  LOGIN CREDENTIALS
+================================================================================
+
+Email: demo@smartstock.com
+Password: demo123
+
+================================================================================
+  FEATURES AVAILABLE
+================================================================================
+
+✓ Dashboard with real-time metrics (animated cards)
+  - Total Products Count (from database)
+  - Total Sales Count
+  - Total Purchases Count
+  - Low Stock Items Count
+
+✓ Products Management
+  - Add Product (beautiful form with icons)
+  - Edit Product
+  - Delete Product
+  - View Products List
+
+✓ Sales Management
+  - Add Sale
+  - View Sales List
+  - Sales Report with Charts
+
+✓ Purchase Management
+  - Add Purchase
+  - View Purchases List
+  - Purchase Report
+
+✓ Reports Module
+  - Inventory Report
+  - Sales Report (with date filters)
+  - Purchase Report (with date filters)
+  - Low Stock Report
+  - CSV Export functionality
+
+✓ AI Assistant
+  - Natural language queries
+  - Inventory insights
+  - Forecasting
+
+✓ Notifications System
+  - Low stock alerts
+  - Reorder notifications
+
+================================================================================
+  DASHBOARD ANIMATIONS
+================================================================================
+
+The dashboard cards now feature:
+✓ Smooth fade-in animation on page load
+✓ Hover lift effect with shadow
+✓ Icon scale and rotate animation
+✓ Shimmer effect on hover
+✓ Gradient backgrounds
+✓ Count-up number animation
+✓ Color-coded trend indicators (up/down)
+
+================================================================================
+  DATABASE STRUCTURE
+================================================================================
+
+All data stored in: db.sqlite3
+
+Tables:
+- companies_company
+- products_product
+- products_category
+- sales_sale
+- purchases_purchase
+- inventory_inventorytransaction
+- notifications_notification
+- auth_user
+
+================================================================================
+  TROUBLESHOOTING
+================================================================================
+
+If server doesn't start:
+1. Make sure Python is installed
+2. Check if port 8000 is free
+3. Run migrations again (1_MIGRATE.bat)
+
+If CSV import fails:
+1. Check CSV file path is correct
+2. Make sure setup (Step 2) was completed
+3. Check file encoding (should be UTF-8)
+
+If login doesn't work:
+1. Run setup again (2_SETUP.bat)
+2. Use exact credentials: demo@smartstock.com / demo123
+
+================================================================================
+  PROJECT STRUCTURE
+================================================================================
+
+d:\Smart Inventory Django\
+├── accounts/          # User authentication
+├── companies/         # Company management
+├── products/          # Product CRUD
+├── sales/            # Sales management
+├── purchases/        # Purchase management
+├── inventory/        # Stock management
+├── dashboard/        # Dashboard & Reports
+├── forecasting/      # AI forecasting
+├── ai_agent/         # AI assistant
+├── notifications/    # Alerts system
+├── static/           # CSS, JS, Images
+│   └── css/
+│       ├── dashboard.css      # Animated dashboard styles
+│       ├── forms.css          # Professional form styles
+│       ├── components.css     # UI components
+│       └── variables.css      # Design tokens
+├── templates/        # HTML templates
+├── db.sqlite3        # SQLite database
+└── manage.py         # Django management
+
+================================================================================
+
+For any issues, check:
+- COMMANDS.txt
+- CSV_IMPORT_README.txt
+- IMPORT_GUIDE.txt
+
+================================================================================

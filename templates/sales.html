@@ -1,0 +1,569 @@
+```html
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sales Management | SmartStock</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magic-bento.css' %}">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <nav class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">📦</span>
+            <span>SmartStock</span>
+        </div>
+
+
+        <div class="nav-title">
+            MAIN MENU
+        </div>
+
+
+        <a href="{% url 'dashboard' %}" data-page="dashboard">
+            ▦ <span>Dashboard</span>
+        </a>
+
+
+        <a href="{% url 'inventory' %}" data-page="inventory">
+            ▤ <span>Inventory</span>
+        </a>
+
+
+        <a href="{% url 'sales' %}" data-page="sales">
+            ↗ <span>Sales</span>
+        </a>
+
+
+        <a href="{% url 'forecasting' %}" data-page="forecasting">
+            ◒ <span>Forecasting</span>
+        </a>
+
+
+        <a href="{% url 'alerts' %}" data-page="alerts">
+            ⚠ <span>Reorder Alerts</span>
+            <b class="badge">12</b>
+        </a>
+
+
+        <a href="{% url 'reports' %}" data-page="reports">
+            ▥ <span>Reports</span>
+        </a>
+
+
+        <div class="nav-title">
+            ACCOUNT
+        </div>
+
+
+        <a href="{% url 'profile' %}" data-page="profile">
+            ◉ <span>Profile & Settings</span>
+        </a>
+
+
+        <a href="{% url 'login' %}">
+            ↩ <span>Logout</span>
+        </a>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- ================= TOPBAR ================= -->
+
+        <header class="topbar">
+
+            <button
+                class="menu-btn"
+                onclick="toggleSidebar()"
+            >
+                ☰
+            </button>
+
+
+            <div>
+
+                <div class="page-kicker">
+                    SMART INVENTORY FORECASTING
+                </div>
+
+                <h1>
+                    Sales Management
+                </h1>
+
+            </div>
+
+
+            <div class="top-actions">
+
+
+                <button
+                    class="icon-btn"
+                    onclick="showToast('No new notifications')"
+                >
+                    🔔
+                </button>
+
+
+                <div class="avatar">
+
+                    <img
+                        id="userPhoto"
+                        src="https://via.placeholder.com/45"
+                        alt="Profile Photo"
+                        style="
+                            width:45px;
+                            height:45px;
+                            border-radius:50%;
+                            object-fit:cover;
+                            object-position:center;
+                            display:block;
+                            background:var(--surface-soft);
+                        "
+                    >
+
+                </div>
+
+
+                <div class="user-name">
+
+                    <span id="userName">
+                        Admin User
+                    </span>
+
+                    <br>
+
+                    <small id="userRole">
+                        Administrator
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="content">
+
+
+            <!-- TOOLBAR -->
+
+            <div class="toolbar">
+
+
+                <div class="search">
+
+                    <span>⌕</span>
+
+                    <input
+                        id="salesSearch"
+                        placeholder="Search sales..."
+                    >
+
+                </div>
+
+
+                <button
+                    class="btn primary"
+                    onclick="showToast('New sale form opened')"
+                >
+                    ＋ Record Sale
+                </button>
+
+            </div>
+
+
+            <!-- ================= SALES STATS ================= -->
+
+            <div class="stats-grid compact">
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Today's Sales
+                    </span>
+
+                    <strong>
+                        $12,840
+                    </strong>
+
+                    <small class="up">
+                        ↑ 12.8%
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Orders
+                    </span>
+
+                    <strong>
+                        184
+                    </strong>
+
+                    <small class="up">
+                        ↑ 8.2%
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Units Sold
+                    </span>
+
+                    <strong>
+                        426
+                    </strong>
+
+                    <small class="up">
+                        ↑ 14.1%
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= SALES HISTORY ================= -->
+
+            <div class="panel">
+
+
+                <div class="panel-head">
+
+
+                    <div>
+
+                        <h3>
+                            Sales History
+                        </h3>
+
+                        <p>
+                            Recent transactions
+                        </p>
+
+                    </div>
+
+
+                    <select id="salesPeriod">
+
+                        <option value="30">
+                            Last 30 days
+                        </option>
+
+                        <option value="7">
+                            Last 7 days
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SALES TABLE -->
+
+                <table id="salesTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Order ID
+                            </th>
+
+                            <th>
+                                Product
+                            </th>
+
+                            <th>
+                                Units
+                            </th>
+
+                            <th>
+                                Total
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td>
+                                #ORD-1048
+                            </td>
+
+                            <td>
+                                Wireless Mouse
+                            </td>
+
+                            <td>
+                                12
+                            </td>
+
+                            <td>
+                                $300
+                            </td>
+
+                            <td>
+                                Jul 29, 09:42
+                            </td>
+
+                            <td>
+
+                                <span class="tag success">
+                                    Paid
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                #ORD-1047
+                            </td>
+
+                            <td>
+                                Keyboard Pro
+                            </td>
+
+                            <td>
+                                8
+                            </td>
+
+                            <td>
+                                $520
+                            </td>
+
+                            <td>
+                                Jul 29, 08:15
+                            </td>
+
+                            <td>
+
+                                <span class="tag success">
+                                    Paid
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                #ORD-1046
+                            </td>
+
+                            <td>
+                                USB-C Hub
+                            </td>
+
+                            <td>
+                                5
+                            </td>
+
+                            <td>
+                                $195
+                            </td>
+
+                            <td>
+                                Jul 28, 16:21
+                            </td>
+
+                            <td>
+
+                                <span class="tag success">
+                                    Paid
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+            © 2026 SmartStock · Smart Inventory Forecasting System
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{% static 'js/app.js' %}"></script>
+
+
+<!-- GSAP -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+
+<!-- MAGIC BENTO -->
+
+<script src="{% static 'js/magic-bento.js' %}"></script>
+
+
+<script>
+
+    /* ================= ACTIVE SIDEBAR ================= */
+
+    document
+        .querySelectorAll('.sidebar a[data-page]')
+        .forEach(a => {
+
+            if (a.dataset.page === 'sales') {
+                a.classList.add('active');
+            }
+
+        });
+
+
+    /* ================= LOAD USER DATA ================= */
+
+    window.addEventListener("DOMContentLoaded", () => {
+
+        const name =
+            localStorage.getItem("userName");
+
+        const photo =
+            localStorage.getItem("userPhoto");
+
+        const role =
+            localStorage.getItem("userRole")
+            || "Administrator";
+
+
+        /* USER NAME */
+
+        if (name) {
+
+            document
+                .getElementById("userName")
+                .innerText = name;
+
+        }
+
+
+        /* USER PHOTO */
+
+        document
+            .getElementById("userPhoto")
+            .src =
+            photo ||
+            "https://via.placeholder.com/45";
+
+
+        /* USER ROLE */
+
+        document
+            .getElementById("userRole")
+            .innerText = role;
+
+    });
+
+
+    /* ================= SALES SEARCH ================= */
+
+    document
+        .getElementById("salesSearch")
+        .addEventListener("input", function () {
+
+            const search =
+                this.value.toLowerCase();
+
+            const rows =
+                document.querySelectorAll(
+                    "#salesTable tbody tr"
+                );
+
+
+            rows.forEach(row => {
+
+                const text =
+                    row.innerText.toLowerCase();
+
+                if (text.includes(search)) {
+
+                    row.style.display = "";
+
+                }
+                else {
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+        });
+
+</script>
+
+
+</body>
+
+</html>
+```

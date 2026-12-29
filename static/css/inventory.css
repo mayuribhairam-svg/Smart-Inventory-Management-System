@@ -1,0 +1,23 @@
+/* ========== INVENTORY / SALES ========== */
+.toolbar{ display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.toolbar h3{ font-size: 18px; }
+.toolbar p.muted{ font-size: 13px; color: var(--text-muted); }
+.search{ display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 16px; min-width: 260px; }
+.search span{ color: var(--text-faint); }
+.search input{ border: none; outline: none; background: none; font-size: 14.5px; font-family: inherit; flex: 1; }
+
+.filter-row{ display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.filter{ background: var(--surface); border: 1.5px solid var(--border); padding: 9px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all .15s ease; }
+.filter b{ margin-left: 6px; font-weight: 700; }
+.filter:hover{ border-color: var(--emerald); color: var(--emerald); }
+.filter.active{ background: linear-gradient(135deg, var(--emerald), var(--emerald-dark)); color: var(--on-accent); border-color: transparent; }
+
+.alert-banner{
+  display: flex; align-items: center; gap: 16px;
+  background: linear-gradient(135deg, rgba(244,63,94,0.16), rgba(59,130,246,0.1));
+  border: 1.5px solid rgba(244,63,94,0.32); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 22px;
+}
+.alert-banner > span{ font-size: 26px; }
+.alert-banner b{ font-size: 15px; }
+.alert-banner p{ font-size: 13.5px; color: var(--text-muted); margin-top: 2px; }
+.alert-banner .btn{ margin-left: auto; flex-shrink: 0; }

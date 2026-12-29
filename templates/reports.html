@@ -1,0 +1,490 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports & Analytics | SmartStock</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magic-bento.css' %}">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <nav class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">📦</span>
+            <span>SmartStock</span>
+        </div>
+
+
+        <div class="nav-title">
+            MAIN MENU
+        </div>
+
+
+        <a href="{% url 'dashboard' %}" data-page="dashboard">
+            ▦ <span>Dashboard</span>
+        </a>
+
+
+        <a href="{% url 'inventory' %}" data-page="inventory">
+            ▤ <span>Inventory</span>
+        </a>
+
+
+        <a href="{% url 'sales' %}" data-page="sales">
+            ↗ <span>Sales</span>
+        </a>
+
+
+        <a href="{% url 'forecasting' %}" data-page="forecasting">
+            ◒ <span>Forecasting</span>
+        </a>
+
+
+        <a href="{% url 'alerts' %}" data-page="alerts">
+            ⚠ <span>Reorder Alerts</span>
+            <b class="badge">12</b>
+        </a>
+
+
+        <a href="{% url 'reports' %}" data-page="reports">
+            ▥ <span>Reports</span>
+        </a>
+
+
+        <div class="nav-title">
+            ACCOUNT
+        </div>
+
+
+        <a href="{% url 'profile' %}" data-page="profile">
+            ◉ <span>Profile & Settings</span>
+        </a>
+
+
+        <a href="{% url 'login' %}">
+            ↩ <span>Logout</span>
+        </a>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <button
+                class="menu-btn"
+                onclick="toggleSidebar()"
+            >
+                ☰
+            </button>
+
+
+            <div>
+
+                <div class="page-kicker">
+                    SMART INVENTORY FORECASTING
+                </div>
+
+                <h1>
+                    Reports & Analytics
+                </h1>
+
+            </div>
+
+
+            <div class="top-actions">
+
+
+                <button
+                    class="icon-btn"
+                    onclick="showToast('No new notifications')"
+                >
+                    🔔
+                </button>
+
+
+                <div class="avatar">
+
+                    <img
+                        id="userPhoto"
+                        src="https://via.placeholder.com/45"
+                        alt="Profile Photo"
+                        style="
+                            width:45px;
+                            height:45px;
+                            border-radius:50%;
+                            object-fit:cover;
+                            object-position:center;
+                            display:block;
+                            background:var(--surface-soft);
+                        "
+                    >
+
+                </div>
+
+
+                <div class="user-name">
+
+                    <span id="userName">
+                        Admin User
+                    </span>
+
+                    <br>
+
+                    <small id="userRole">
+                        Administrator
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="content">
+
+
+            <!-- REPORT TOOLBAR -->
+
+            <div class="toolbar">
+
+                <div>
+
+                    <h3>
+                        Business Reports
+                    </h3>
+
+                    <p class="muted">
+                        Monitor inventory and sales performance.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="btn primary"
+                    onclick="showToast('Report exported as PDF')"
+                >
+                    ↓ Export Report
+                </button>
+
+            </div>
+
+
+            <!-- ================= STATISTICS ================= -->
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Inventory Value
+                    </span>
+
+                    <strong>
+                        $284K
+                    </strong>
+
+                    <small class="up">
+                        ↑ 6.4%
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Monthly Revenue
+                    </span>
+
+                    <strong>
+                        $86.2K
+                    </strong>
+
+                    <small class="up">
+                        ↑ 12.1%
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Stock Turnover
+                    </span>
+
+                    <strong>
+                        4.8x
+                    </strong>
+
+                    <small class="up">
+                        ↑ 0.7x
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Forecast Accuracy
+                    </span>
+
+                    <strong>
+                        92%
+                    </strong>
+
+                    <small class="up">
+                        ↑ 3.2%
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= CHARTS ================= -->
+
+            <div class="grid-2">
+
+
+                <!-- MONTHLY REVENUE -->
+
+                <div class="panel">
+
+                    <div class="panel-head">
+
+                        <h3>
+                            Monthly Revenue
+                        </h3>
+
+
+                        <select>
+
+                            <option>
+                                2026
+                            </option>
+
+                            <option>
+                                2025
+                            </option>
+
+                            <option>
+                                2024
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="line-chart">
+
+                        <div class="line"></div>
+
+                        <span>Jan</span>
+                        <span>Feb</span>
+                        <span>Mar</span>
+                        <span>Apr</span>
+                        <span>May</span>
+                        <span>Jun</span>
+                        <span>Jul</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOP CATEGORIES -->
+
+                <div class="panel">
+
+                    <div class="panel-head">
+
+                        <h3>
+                            Top Selling Categories
+                        </h3>
+
+                    </div>
+
+
+                    <div class="progress-list">
+
+
+                        <span>
+                            Electronics
+                            <b>78%</b>
+                        </span>
+
+                        <div class="progress">
+
+                            <i style="width:78%;"></i>
+
+                        </div>
+
+
+                        <span>
+                            Accessories
+                            <b>64%</b>
+                        </span>
+
+                        <div class="progress">
+
+                            <i style="width:64%;"></i>
+
+                        </div>
+
+
+                        <span>
+                            Office
+                            <b>48%</b>
+                        </span>
+
+                        <div class="progress">
+
+                            <i style="width:48%;"></i>
+
+                        </div>
+
+
+                        <span>
+                            Networking
+                            <b>31%</b>
+                        </span>
+
+                        <div class="progress">
+
+                            <i style="width:31%;"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            © 2026 SmartStock · Smart Inventory Forecasting System
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{% static 'js/app.js' %}"></script>
+
+
+<!-- GSAP -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+
+<!-- MAGIC BENTO -->
+
+<script src="{% static 'js/magic-bento.js' %}"></script>
+
+
+<script>
+
+    /* ================= ACTIVE SIDEBAR ================= */
+
+    document
+        .querySelectorAll('.sidebar a[data-page]')
+        .forEach(a => {
+
+            if (a.dataset.page === 'reports') {
+                a.classList.add('active');
+            }
+
+        });
+
+
+    /* ================= LOAD USER DATA ================= */
+
+    window.addEventListener("DOMContentLoaded", () => {
+
+        const name =
+            localStorage.getItem("userName");
+
+        const photo =
+            localStorage.getItem("userPhoto");
+
+        const role =
+            localStorage.getItem("userRole")
+            || "Administrator";
+
+
+        /* USER NAME */
+
+        if (name) {
+
+            document
+                .getElementById("userName")
+                .innerText = name;
+
+        }
+
+
+        /* PROFILE PHOTO */
+
+        document
+            .getElementById("userPhoto")
+            .src =
+            photo ||
+            "https://via.placeholder.com/45";
+
+
+        /* USER ROLE */
+
+        document
+            .getElementById("userRole")
+            .innerText = role;
+
+    });
+
+</script>
+
+
+</body>
+
+</html>
+

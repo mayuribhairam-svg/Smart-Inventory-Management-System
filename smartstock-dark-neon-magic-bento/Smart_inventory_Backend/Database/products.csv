@@ -1,0 +1,6 @@
+Product_ID,Product_Name,Category,Quantity,Price
+P001,Laptop,Electronics,20,50000
+P002,Mouse,Electronics,50,500
+P003,Keyboard,Electronics,30,1000
+P004,Mobile,Electronics,15,20000
+P005,Printer,Electronics,10,8000

@@ -1,0 +1,492 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block page_title %}SmartStock - AI-Powered Inventory Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home_page.css' %}?v=4.0">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<!-- Modern Navbar -->
+<nav class="modern-navbar">
+    <div class="navbar-container">
+        <div class="navbar-brand">
+            <i class="fas fa-cube"></i>
+            <span>SmartStock</span>
+        </div>
+        <div class="navbar-menu">
+            <a href="#home" class="navbar-link active">Home</a>
+            <a href="#features" class="navbar-link">Features</a>
+            <a href="#industry" class="navbar-link">Industry</a>
+            <a href="#about" class="navbar-link">About</a>
+            <a href="#contact" class="navbar-link">Contact</a>
+            <div class="navbar-auth">
+                <a href="{% url 'accounts:login' %}" class="btn btn-outline">Login</a>
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+        <div class="mobile-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero-section">
+    <div class="hero-background">
+        <div class="animated-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+    </div>
+    <div class="hero-container">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <div class="hero-badge" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-robot"></i>
+                <span>AI-Powered Inventory Management</span>
+            </div>
+            <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+                Revolutionize Your 
+                <span class="gradient-text">Stock Management</span>
+                with AI Intelligence
+            </h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="300">
+                Transform your inventory operations with real-time tracking, predictive analytics, 
+                and intelligent automation. Reduce costs, prevent stockouts, and optimize your supply chain.
+            </p>
+            <div class="hero-actions" data-aos="fade-up" data-aos-delay="400">
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-large">
+                    <i class="fas fa-rocket"></i>
+                    Start Free Trial
+                </a>
+                <a href="#demo" class="btn btn-outline btn-large">
+                    <i class="fas fa-play"></i>
+                    Watch Demo
+                </a>
+            </div>
+            <div class="hero-stats" data-aos="fade-up" data-aos-delay="500">
+                <div class="stat">
+                    <span class="stat-number">10,000+</span>
+                    <span class="stat-label">Products Managed</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Uptime Guarantee</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">35%</span>
+                    <span class="stat-label">Cost Reduction</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual" data-aos="fade-left" data-aos-delay="600">
+            <div class="dashboard-preview">
+                <div class="dashboard-header">
+                    <div class="dashboard-nav">
+                        <div class="nav-dot"></div>
+                        <div class="nav-dot"></div>
+                        <div class="nav-dot"></div>
+                    </div>
+                    <div class="dashboard-title">SmartStock Dashboard</div>
+                </div>
+                <div class="dashboard-content">
+                    <div class="metric-card">
+                        <div class="metric-icon">📦</div>
+                        <div class="metric-info">
+                            <div class="metric-number animate-counter" data-target="12450">0</div>
+                            <div class="metric-label">Total Products</div>
+                        </div>
+                        <div class="metric-trend up">↗ 12%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">📊</div>
+                        <div class="metric-info">
+                            <div class="metric-number animate-counter" data-target="8540">0</div>
+                            <div class="metric-label">In Stock</div>
+                        </div>
+                        <div class="metric-trend up">↗ 8%</div>
+                    </div>
+                    <div class="metric-card warning">
+                        <div class="metric-icon">⚠️</div>
+                        <div class="metric-info">
+                            <div class="metric-number animate-counter" data-target="23">0</div>
+                            <div class="metric-label">Low Stock</div>
+                        </div>
+                        <div class="metric-trend down">↘ 45%</div>
+                    </div>
+                    <div class="chart-area">
+                        <div class="chart-bars">
+                            <div class="bar" style="height: 60%"></div>
+                            <div class="bar" style="height: 80%"></div>
+                            <div class="bar" style="height: 45%"></div>
+                            <div class="bar" style="height: 90%"></div>
+                            <div class="bar" style="height: 70%"></div>
+                            <div class="bar" style="height: 95%"></div>
+                            <div class="bar" style="height: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Features Section -->
+<section id="features" class="features-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Powerful Features for Modern Businesses</h2>
+            <p>Everything you need to manage your inventory efficiently and grow your business</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Real-Time Analytics</h3>
+                <p>Get instant insights into your inventory performance with live dashboards and automated reporting.</p>
+                <div class="feature-benefits">
+                    <span>✓ Live stock levels</span>
+                    <span>✓ Sales trends</span>
+                    <span>✓ Performance metrics</span>
+                </div>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI Demand Forecasting</h3>
+                <p>Predict future demand using advanced machine learning algorithms and historical data analysis.</p>
+                <div class="feature-benefits">
+                    <span>✓ Smart predictions</span>
+                    <span>✓ Seasonal analysis</span>
+                    <span>✓ Trend detection</span>
+                </div>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h3>Smart Alerts</h3>
+                <p>Never run out of stock with intelligent notifications and automated reorder suggestions.</p>
+                <div class="feature-benefits">
+                    <span>✓ Low stock alerts</span>
+                    <span>✓ Reorder recommendations</span>
+                    <span>✓ Custom thresholds</span>
+                </div>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-icon">
+                    <i class="fas fa-sync"></i>
+                </div>
+                <h3>Multi-Channel Sync</h3>
+                <p>Synchronize inventory across all your sales channels and platforms in real-time.</p>
+                <div class="feature-benefits">
+                    <span>✓ Auto synchronization</span>
+                    <span>✓ Multiple platforms</span>
+                    <span>✓ Unified dashboard</span>
+                </div>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Mobile Access</h3>
+                <p>Manage your inventory on the go with our responsive mobile interface and dedicated apps.</p>
+                <div class="feature-benefits">
+                    <span>✓ Mobile responsive</span>
+                    <span>✓ Offline capabilities</span>
+                    <span>✓ Push notifications</span>
+                </div>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="600">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Enterprise Security</h3>
+                <p>Bank-level security with encryption, user permissions, and detailed audit trails.</p>
+                <div class="feature-benefits">
+                    <span>✓ Data encryption</span>
+                    <span>✓ Role-based access</span>
+                    <span>✓ Audit logs</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Industry Section -->
+<section id="industry" class="industry-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Built for Every Industry</h2>
+            <p>Trusted by businesses across various industries for inventory excellence</p>
+        </div>
+        <div class="industry-grid">
+            <div class="industry-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="industry-icon">🏪</div>
+                <h3>Retail & E-commerce</h3>
+                <p>Optimize stock levels across multiple channels, prevent overselling, and improve customer satisfaction.</p>
+                <ul>
+                    <li>Multi-channel inventory sync</li>
+                    <li>Seasonal demand planning</li>
+                    <li>Customer behavior analysis</li>
+                </ul>
+            </div>
+            <div class="industry-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="industry-icon">🏭</div>
+                <h3>Manufacturing</h3>
+                <p>Streamline raw material procurement, manage work-in-progress, and optimize production schedules.</p>
+                <ul>
+                    <li>Raw material tracking</li>
+                    <li>Production planning</li>
+                    <li>Supplier management</li>
+                </ul>
+            </div>
+            <div class="industry-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="industry-icon">🚛</div>
+                <h3>Distribution</h3>
+                <p>Manage warehouse operations, track shipments, and optimize distribution networks efficiently.</p>
+                <ul>
+                    <li>Warehouse optimization</li>
+                    <li>Route planning</li>
+                    <li>Fleet management</li>
+                </ul>
+            </div>
+            <div class="industry-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="industry-icon">🏥</div>
+                <h3>Healthcare</h3>
+                <p>Ensure medical supply availability, track expiry dates, and maintain compliance standards.</p>
+                <ul>
+                    <li>Expiry date tracking</li>
+                    <li>Compliance reporting</li>
+                    <li>Critical stock alerts</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-number animate-counter" data-target="500">0</div>
+                <div class="stat-suffix">+</div>
+                <div class="stat-label">Companies Trust Us</div>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-number animate-counter" data-target="1000000">0</div>
+                <div class="stat-suffix">+</div>
+                <div class="stat-label">Products Managed Daily</div>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-number animate-counter" data-target="35">0</div>
+                <div class="stat-suffix">%</div>
+                <div class="stat-label">Average Cost Savings</div>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+                <div class="stat-number animate-counter" data-target="24">0</div>
+                <div class="stat-suffix">/7</div>
+                <div class="stat-label">Expert Support</div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content" data-aos="fade-up">
+            <h2>Ready to Transform Your Inventory Management?</h2>
+            <p>Join thousands of businesses already using SmartStock to optimize their operations</p>
+            <div class="cta-actions">
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-large">
+                    <i class="fas fa-rocket"></i>
+                    Start Your Free Trial
+                </a>
+                <a href="#contact" class="btn btn-outline btn-large">
+                    <i class="fas fa-phone"></i>
+                    Contact Sales
+                </a>
+            </div>
+            <div class="cta-features">
+                <span><i class="fas fa-check"></i> 14-day free trial</span>
+                <span><i class="fas fa-check"></i> No credit card required</span>
+                <span><i class="fas fa-check"></i> Setup in minutes</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Animated Footer -->
+<footer id="contact" class="animated-footer">
+    <div class="footer-waves">
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+    </div>
+    <div class="footer-content">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand" data-aos="fade-up">
+                    <div class="brand-logo">
+                        <i class="fas fa-cube"></i>
+                        <span>SmartStock</span>
+                    </div>
+                    <p>Revolutionizing inventory management with AI-powered insights and intelligent automation.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="100">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#industry">Industries</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="200">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="300">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Status</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="400">
+                    <h4>Contact Info</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>hello@smartstock.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Business Ave, Tech City</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 SmartStock. All rights reserved. Built with ❤️ for modern businesses.</p>
+                    <div class="footer-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    // Initialize AOS
+    AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100
+    });
+
+    // Animated counters
+    function animateCounters() {
+        const counters = document.querySelectorAll('.animate-counter');
+        const speed = 200;
+
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(updateCount, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            updateCount();
+        });
+    }
+
+    // Mobile menu toggle
+    const mobileToggle = document.querySelector('.mobile-toggle');
+    const navbarMenu = document.querySelector('.navbar-menu');
+
+    mobileToggle.addEventListener('click', () => {
+        navbarMenu.classList.toggle('active');
+        mobileToggle.classList.toggle('active');
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Start counter animation when stats section is in view
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounters();
+                observer.unobserve(entry.target);
+            }
+        });
+    });
+
+    const statsSection = document.querySelector('.stats-section');
+    if (statsSection) {
+        observer.observe(statsSection);
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.modern-navbar');
+        if (window.scrollY > 100) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,43 @@
+
+{% extends 'dashboard_base.html' %}
+
+{% block page_title %}Delete Product{% endblock %}
+
+{% block dashboard_content %}
+
+<div style="max-width: 650px; margin: 50px auto;">
+
+    <div class="card" style="padding: 35px; text-align: center;">
+
+        <div style="font-size: 50px; color: #dc3545; margin-bottom: 20px;">
+            <i class="bi bi-trash"></i>
+        </div>
+
+        <h2 style="margin-bottom: 15px;">Delete Product?</h2>
+
+        <p style="color: #64748b; margin-bottom: 25px;">
+            Are you sure you want to delete
+            <strong>{{ product.product_name }}</strong>?
+            This action cannot be undone.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash"></i>
+                Yes, Delete Product
+            </button>
+
+            <a href="{% url 'products:list' %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

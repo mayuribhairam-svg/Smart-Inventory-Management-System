@@ -1,0 +1,89 @@
+╔════════════════════════════════════════════════════════════════╗
+║          IMPORT PRODUCTS FROM CSV - QUICK GUIDE                ║
+╔════════════════════════════════════════════════════════════════╗
+
+STEP 1: Setup the Database (if not done already)
+═══════════════════════════════════════════════════════════════
+
+Run: python quick_setup.py
+
+This creates:
+✓ Database tables
+✓ Demo user (demo@smartstock.com)
+✓ Demo company
+
+═══════════════════════════════════════════════════════════════
+
+STEP 2: Import Products from CSV
+═══════════════════════════════════════════════════════════════
+
+OPTION A: Double-click
+  → IMPORT_PRODUCTS.bat
+
+OPTION B: Command Line
+  → python import_products.py
+
+═══════════════════════════════════════════════════════════════
+
+WHAT GETS IMPORTED:
+═══════════════════════════════════════════════════════════════
+
+From: retail_store_inventory_project.csv
+
+✓ All unique products (hundreds of items)
+✓ Categories: Groceries, Toys, Electronics, Furniture, Clothing
+✓ Product details:
+  - Product ID (SKU)
+  - Product Name
+  - Category
+  - Current Stock (Inventory Level)
+  - Purchase Price (calculated)
+  - Selling Price (from CSV)
+  - MRP
+  - Min/Max stock thresholds
+
+═══════════════════════════════════════════════════════════════
+
+AFTER IMPORT:
+═══════════════════════════════════════════════════════════════
+
+1. Start server: python manage.py runserver
+
+2. Login: http://127.0.0.1:8000/
+   Email: demo@smartstock.com
+   Password: demo123
+
+3. Go to: Products → See all imported products
+
+4. You'll see products with different stock statuses:
+   - Healthy (green)
+   - Low Stock (orange)
+   - Critical (red)
+   - etc.
+
+═══════════════════════════════════════════════════════════════
+
+COMMANDS SUMMARY:
+═══════════════════════════════════════════════════════════════
+
+# Complete setup
+python quick_setup.py
+
+# Import products
+python import_products.py
+
+# Start server
+python manage.py runserver
+
+═══════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING:
+═══════════════════════════════════════════════════════════════
+
+If you get "Demo user not found" error:
+→ Run: python quick_setup.py first
+
+If CSV not found:
+→ Check path in import_products_simple.py command
+
+═══════════════════════════════════════════════════════════════

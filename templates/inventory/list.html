@@ -1,0 +1,56 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+
+
+{% block page_title %}Inventory{% endblock %}
+
+{% block dashboard_content %}
+<!-- Page Header matching Dashboard page style -->
+<div style="margin-bottom: 2rem;">
+    <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">Inventory Overview</h2>
+    <p style="color: #64748b;">Track your product stock levels and inventory status</p>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Current Stock</th>
+                <th>Min / Max</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td><a href="{% url 'products:detail' product.pk %}" style="font-weight: 600;">{{ product.product_name }}</a></td>
+                <td>{{ product.product_code }}</td>
+                <td style="font-size: 1.25rem; font-weight: 700;">{{ product.current_quantity }}</td>
+                <td>{{ product.minimum_quantity }} / {{ product.maximum_quantity }}</td>
+                <td>
+                    {% with status=product.get_stock_status %}
+                    <span class="badge badge-{% if status == 'healthy' %}success{% elif status == 'low_stock' %}warning{% elif status == 'critical' %}critical{% elif status == 'out_of_stock' %}danger{% else %}info{% endif %}">
+                        {{ status|title }}
+                    </span>
+                    {% endwith %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="bi bi-box"></i></div>
+                        <div class="empty-state-title">No Products</div>
+                        <div class="empty-state-text">Add products to start tracking inventory.</div>
+                        <a href="{% url 'products:create' %}" class="btn btn-primary">Add Product</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

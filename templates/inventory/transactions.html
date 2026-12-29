@@ -1,0 +1,46 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block page_title %}Inventory Transactions{% endblock %}
+
+{% block dashboard_content %}
+<h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 2rem;">Inventory Transactions</h2>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Reference</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction.product.product_name }}</td>
+                <td>
+                    <span class="badge badge-{% if transaction.transaction_type == 'PURCHASE' %}success{% elif transaction.transaction_type == 'SALE' %}info{% else %}warning{% endif %}">
+                        {{ transaction.get_transaction_type_display }}
+                    </span>
+                </td>
+                <td style="font-weight: 600;">{{ transaction.quantity }}</td>
+                <td>{{ transaction.reference|default:"-" }}</td>
+                <td>{{ transaction.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="bi bi-clock-history"></i></div>
+                        <div class="empty-state-title">No Transactions Yet</div>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

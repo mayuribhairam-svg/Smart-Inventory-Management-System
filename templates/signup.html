@@ -1,0 +1,435 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | SmartStock</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+</head>
+
+<body class="auth-page">
+
+<div class="auth-card signup-card">
+
+    <!-- LOGO -->
+    <div class="auth-logo">📦 SmartStock</div>
+
+    <h2>Create Account</h2>
+
+    <p>Register your business and manage inventory intelligently.</p>
+
+
+    <form method="POST" action="{% url 'signup' %}" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <!-- PROFILE PHOTO -->
+        <div class="signup-section">
+
+            <h3>Profile</h3>
+
+            <div class="form-group full-width">
+
+                <label>Profile Photo</label>
+
+                <input
+                    type="file"
+                    name="profile_photo"
+                    id="profilePhoto"
+                    accept="image/*"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- PERSONAL DETAILS -->
+        <div class="signup-section">
+
+            <h3>Personal Details</h3>
+
+            <div class="signup-grid">
+
+                <div class="form-group">
+
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        name="full_name"
+                        id="fullName"
+                        placeholder="Enter Full Name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        id="signupEmail"
+                        placeholder="Enter Email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Mobile Number</label>
+
+                    <input
+                        type="tel"
+                        name="mobile"
+                        placeholder="Enter Mobile Number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>WhatsApp Number</label>
+
+                    <input
+                        type="tel"
+                        name="whatsapp"
+                        placeholder="Enter WhatsApp Number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUSINESS DETAILS -->
+        <div class="signup-section">
+
+            <h3>Business Details</h3>
+
+            <div class="signup-grid">
+
+                <div class="form-group">
+
+                    <label>Business Name</label>
+
+                    <input
+                        type="text"
+                        name="business_name"
+                        placeholder="Enter Business Name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Business Type</label>
+
+                    <select name="business_type" required>
+
+                        <option value="">Select Business Type</option>
+                        <option>Retail Shop</option>
+                        <option>Wholesale</option>
+                        <option>Manufacturing</option>
+                        <option>E-commerce</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>GST Number</label>
+
+                    <input
+                        type="text"
+                        name="gst_number"
+                        placeholder="Enter GST Number"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Business Email</label>
+
+                    <input
+                        type="email"
+                        name="business_email"
+                        placeholder="Enter Business Email"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADDRESS DETAILS -->
+        <div class="signup-section">
+
+            <h3>Address Details</h3>
+
+            <div class="signup-grid">
+
+                <div class="form-group full-width">
+
+                    <label>Address</label>
+
+                    <textarea
+                        name="address"
+                        placeholder="Enter Business Address"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>City</label>
+
+                    <input
+                        type="text"
+                        name="city"
+                        placeholder="Enter City"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>State</label>
+
+                    <select name="state" required>
+
+                        <option value="">Select State</option>
+                        <option>Andhra Pradesh</option>
+                        <option>Arunachal Pradesh</option>
+                        <option>Assam</option>
+                        <option>Bihar</option>
+                        <option>Chhattisgarh</option>
+                        <option>Goa</option>
+                        <option>Gujarat</option>
+                        <option>Haryana</option>
+                        <option>Himachal Pradesh</option>
+                        <option>Jharkhand</option>
+                        <option>Karnataka</option>
+                        <option>Kerala</option>
+                        <option>Madhya Pradesh</option>
+                        <option>Maharashtra</option>
+                        <option>Manipur</option>
+                        <option>Meghalaya</option>
+                        <option>Mizoram</option>
+                        <option>Nagaland</option>
+                        <option>Odisha</option>
+                        <option>Punjab</option>
+                        <option>Rajasthan</option>
+                        <option>Sikkim</option>
+                        <option>Tamil Nadu</option>
+                        <option>Telangana</option>
+                        <option>Tripura</option>
+                        <option>Uttar Pradesh</option>
+                        <option>Uttarakhand</option>
+                        <option>West Bengal</option>
+                        <option>Delhi</option>
+                        <option>Jammu and Kashmir</option>
+                        <option>Ladakh</option>
+                        <option>Chandigarh</option>
+                        <option>Puducherry</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>PIN Code</label>
+
+                    <input
+                        type="text"
+                        name="pin_code"
+                        placeholder="Enter PIN Code"
+                        maxlength="6"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECURITY -->
+        <div class="signup-section">
+
+            <h3>Security</h3>
+
+            <div class="signup-grid">
+
+                <div class="form-group">
+
+                    <label>Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="signupPassword"
+                            placeholder="Create Password"
+                            required
+                        >
+
+                        <span
+                            onmouseenter="showPasswordHover('signupPassword', this)"
+                            onmouseleave="hidePasswordHover('signupPassword', this)"
+                            class="password-eye"
+                        >
+
+                            <svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+
+                                <circle cx="12" cy="12" r="3"></circle>
+
+                            </svg>
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Confirm Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            name="confirm_password"
+                            id="confirmPassword"
+                            placeholder="Confirm Password"
+                            required
+                        >
+
+                        <span
+                            onmouseenter="showPasswordHover('confirmPassword', this)"
+                            onmouseleave="hidePasswordHover('confirmPassword', this)"
+                            class="password-eye"
+                        >
+
+                            <svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+
+                                <circle cx="12" cy="12" r="3"></circle>
+
+                            </svg>
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTON -->
+
+        <button
+            type="submit"
+            class="btn primary full signup-submit"
+        >
+            Create Account →
+        </button>
+
+
+    </form>
+
+
+    <!-- LOGIN -->
+
+    <p class="auth-bottom">
+
+        Already have an account?
+
+        <a href="{% url 'login' %}">
+            Login
+        </a>
+
+    </p>
+
+
+</div>
+
+
+<script src="{% static 'js/app.js' %}"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script src="{% static 'js/magic-bento.js' %}"></script>
+
+<script src="{% static 'js/auth.js' %}"></script>
+
+
+</body>
+
+</html>

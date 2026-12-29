@@ -1,0 +1,412 @@
+```html
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard | SmartStock</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/magic-bento.css' %}">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+<nav class="sidebar">
+
+<div class="brand">
+<span class="brand-icon">📦</span>
+<span>SmartStock</span>
+</div>
+
+
+<div class="nav-title">MAIN MENU</div>
+
+<a href="{% url 'dashboard' %}" data-page="dashboard">
+▦ <span>Dashboard</span>
+</a>
+
+<a href="{% url 'inventory' %}" data-page="inventory">
+▤ <span>Inventory</span>
+</a>
+
+<a href="{% url 'sales' %}" data-page="sales">
+↗ <span>Sales</span>
+</a>
+
+<a href="{% url 'forecasting' %}" data-page="forecasting">
+◒ <span>Forecasting</span>
+</a>
+
+<a href="{% url 'alerts' %}" data-page="alerts">
+⚠ <span>Reorder Alerts</span>
+<b class="badge">12</b>
+</a>
+
+<a href="{% url 'reports' %}" data-page="reports">
+▥ <span>Reports</span>
+</a>
+
+
+<div class="nav-title">ACCOUNT</div>
+
+<a href="{% url 'profile' %}" data-page="profile">
+◉ <span>Profile & Settings</span>
+</a>
+
+<a href="{% url 'index' %}">
+↩ <span>Logout</span>
+</a>
+
+
+</nav>
+
+
+
+
+
+<main class="main">
+
+
+<header class="topbar">
+
+
+<button class="menu-btn" onclick="toggleSidebar()">
+☰
+</button>
+
+
+
+<div>
+
+<div class="page-kicker">
+SMART INVENTORY FORECASTING
+</div>
+
+<h1>
+Dashboard
+</h1>
+
+</div>
+
+
+
+
+
+<div class="top-actions">
+
+
+<button class="icon-btn" onclick="showToast('No new notifications')">
+🔔
+</button>
+
+
+
+<div class="avatar">
+
+<img id="userPhoto" 
+alt="Profile Photo"
+style="width:45px; height:45px; border-radius:50%; object-fit:cover; display:block;">
+
+</div>
+
+
+
+<div class="user-name">
+
+<span id="userName">
+User
+</span>
+
+<br>
+
+<small id="userRole">
+Administrator
+</small>
+
+</div>
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+<section class="content">
+
+
+<div class="stats-grid">
+
+
+<div class="stat-card">
+
+<div class="stat-icon">📦</div>
+
+<span>Total Products</span>
+
+<strong>1,248</strong>
+
+<small class="up">
+↑ 8.4% this month
+</small>
+
+</div>
+
+
+
+<div class="stat-card">
+
+<div class="stat-icon">🧺</div>
+
+<span>Available Stock</span>
+
+<strong>8,540</strong>
+
+<small class="up">
+↑ 5.2% this week
+</small>
+
+</div>
+
+
+
+<div class="stat-card">
+
+<div class="stat-icon">⚠️</div>
+
+<span>Low Stock</span>
+
+<strong>12</strong>
+
+<small class="down">
+Needs attention
+</small>
+
+</div>
+
+
+
+<div class="stat-card">
+
+<div class="stat-icon">💰</div>
+
+<span>Today's Sales</span>
+
+<strong>$12,840</strong>
+
+<small class="up">
+↑ 12.8% vs yesterday
+</small>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="panel">
+
+
+<h3>
+Recent Activity
+</h3>
+
+
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Product</th>
+<th>Action</th>
+<th>Quantity</th>
+<th>Date</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody>
+
+<tr>
+
+<td>
+<b>Wireless Mouse</b>
+</td>
+
+<td>
+Stock Added
+</td>
+
+<td>
++50
+</td>
+
+<td>
+Today
+</td>
+
+<td>
+
+<span class="tag success">
+Completed
+</span>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>
+<b>Keyboard Pro</b>
+</td>
+
+<td>
+Sale
+</td>
+
+<td>
+-12
+</td>
+
+<td>
+Today
+</td>
+
+<td>
+
+<span class="tag success">
+Completed
+</span>
+
+</td>
+
+</tr>
+
+
+</tbody>
+
+</table>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+<footer>
+
+© 2026 SmartStock · Smart Inventory Forecasting System
+
+</footer>
+
+
+
+
+</main>
+
+</div>
+
+
+
+
+<script src="{% static 'js/app.js' %}"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script src="{% static 'js/magic-bento.js' %}"></script>
+
+
+
+<script>
+
+
+// Active dashboard menu
+
+document.querySelectorAll('.sidebar a[data-page]')
+.forEach(a=>{
+
+    if(a.dataset.page==="dashboard"){
+
+        a.classList.add("active");
+
+    }
+
+});
+
+
+
+// Load User Profile Data
+
+let name = localStorage.getItem("userName");
+
+let photo = localStorage.getItem("userPhoto");
+
+let role = localStorage.getItem("userRole") || "Administrator";
+
+
+
+if(name){
+
+    document.getElementById("userName").innerText = name;
+
+}
+
+
+
+if(photo){
+
+    document.getElementById("userPhoto").src = photo;
+
+}
+
+else{
+
+    document.getElementById("userPhoto").src =
+    "https://via.placeholder.com/45";
+
+}
+
+
+
+document.getElementById("userRole").innerText = role;
+
+
+</script>
+
+
+
+</body>
+
+</html>
+```

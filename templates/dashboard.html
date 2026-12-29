@@ -1,0 +1,79 @@
+
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block page_title %}
+Dashboard
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <span>Total Products</span>
+        <strong>1,248</strong>
+        <small class="up">↑ 8.4% this month</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🧺</div>
+        <span>Available Stock</span>
+        <strong>8,540</strong>
+        <small class="up">↑ 5.2% this week</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⚠️</div>
+        <span>Low Stock</span>
+        <strong>12</strong>
+        <small class="down">Needs attention</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <span>Today's Sales</span>
+        <strong>$12,840</strong>
+        <small class="up">↑ 12.8% vs yesterday</small>
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <h3>Recent Activity</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Action</th>
+                <th>Quantity</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td><b>Wireless Mouse</b></td>
+                <td>Stock Added</td>
+                <td>+50</td>
+                <td>Today</td>
+                <td><span class="tag success">Completed</span></td>
+            </tr>
+
+            <tr>
+                <td><b>Keyboard Pro</b></td>
+                <td>Sale</td>
+                <td>-12</td>
+                <td>Today</td>
+                <td><span class="tag success">Completed</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

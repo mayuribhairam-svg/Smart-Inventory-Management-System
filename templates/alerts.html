@@ -1,0 +1,397 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reorder Alerts | SmartStock</title>
+
+    <!-- Django Static CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magic-bento.css' %}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <nav class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">📦</span>
+            <span>SmartStock</span>
+        </div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <a href="{% url 'dashboard' %}" data-page="dashboard">
+            ▦ <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'inventory' %}" data-page="inventory">
+            ▤ <span>Inventory</span>
+        </a>
+
+        <a href="{% url 'sales' %}" data-page="sales">
+            ↗ <span>Sales</span>
+        </a>
+
+        <a href="{% url 'forecasting' %}" data-page="forecasting">
+            ◒ <span>Forecasting</span>
+        </a>
+
+        <a href="{% url 'alerts' %}" data-page="alerts" class="active">
+            ⚠ <span>Reorder Alerts</span>
+            <b class="badge">12</b>
+        </a>
+
+        <a href="{% url 'reports' %}" data-page="reports">
+            ▥ <span>Reports</span>
+        </a>
+
+        <div class="nav-title">ACCOUNT</div>
+
+        <a href="{% url 'profile' %}" data-page="profile">
+            ◉ <span>Profile & Settings</span>
+        </a>
+
+        <a href="{% url 'index' %}">
+            ↩ <span>Logout</span>
+        </a>
+
+    </nav>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+            <div>
+                <div class="page-kicker">
+                    SMART INVENTORY FORECASTING
+                </div>
+
+                <h1>Reorder Alerts</h1>
+            </div>
+
+
+            <div class="top-actions">
+
+                <button class="icon-btn"
+                        onclick="showToast('No new notifications')">
+                    🔔
+                </button>
+
+                <div class="avatar">
+
+                    <img id="userPhoto"
+                         src="https://via.placeholder.com/45"
+                         alt="Profile Photo"
+                         style="width:45px; height:45px; border-radius:50%; object-fit:cover; object-position:center; display:block; background:var(--surface-soft);">
+
+                </div>
+
+
+                <div class="user-name">
+
+                    <span id="userName">
+                        Admin User
+                    </span>
+
+                    <br>
+
+                    <small id="userRole">
+                        Administrator
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="content">
+
+
+            <div class="alert-banner">
+
+                <span>⚠️</span>
+
+                <div>
+
+                    <b>
+                        12 products need attention.
+                    </b>
+
+                    <p>
+                        Review recommended reorder quantities before stock runs out.
+                    </p>
+
+                </div>
+
+                <button class="btn primary"
+                        onclick="showToast('All reorder recommendations accepted')">
+
+                    Review All
+
+                </button>
+
+            </div>
+
+
+
+            <div class="panel">
+
+                <div class="panel-head">
+
+                    <div>
+
+                        <h3>
+                            Reorder Recommendations
+                        </h3>
+
+                        <p>
+                            Based on current stock and predicted demand
+                        </p>
+
+                    </div>
+
+
+                    <select>
+
+                        <option>
+                            All priorities
+                        </option>
+
+                        <option>
+                            Critical
+                        </option>
+
+                        <option>
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Product</th>
+
+                            <th>Current Stock</th>
+
+                            <th>Predicted Demand</th>
+
+                            <th>Recommended Order</th>
+
+                            <th>Priority</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td>
+
+                                <b>
+                                    USB-C Hub
+                                </b>
+
+                                <small>
+                                    SKU: UH-003
+                                </small>
+
+                            </td>
+
+                            <td>
+                                7
+                            </td>
+
+                            <td>
+                                62
+                            </td>
+
+                            <td>
+                                <b>
+                                    75 units
+                                </b>
+                            </td>
+
+                            <td>
+
+                                <span class="tag danger">
+                                    Critical
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="small-btn"
+                                        onclick="showToast('Reorder request sent')">
+
+                                    Reorder
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+
+                                <b>
+                                    Keyboard Pro
+                                </b>
+
+                                <small>
+                                    SKU: KP-002
+                                </small>
+
+                            </td>
+
+                            <td>
+                                18
+                            </td>
+
+                            <td>
+                                85
+                            </td>
+
+                            <td>
+                                <b>
+                                    100 units
+                                </b>
+                            </td>
+
+                            <td>
+
+                                <span class="tag warning">
+                                    High
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="small-btn"
+                                        onclick="showToast('Reorder request sent')">
+
+                                    Reorder
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+
+                                <b>
+                                    HDMI Cable
+                                </b>
+
+                                <small>
+                                    SKU: HC-009
+                                </small>
+
+                            </td>
+
+                            <td>
+                                22
+                            </td>
+
+                            <td>
+                                48
+                            </td>
+
+                            <td>
+                                <b>
+                                    50 units
+                                </b>
+                            </td>
+
+                            <td>
+
+                                <span class="tag warning">
+                                    High
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="small-btn"
+                                        onclick="showToast('Reorder request sent')">
+
+                                    Reorder
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 SmartStock · Smart Inventory Forecasting System
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+
+
+
+<script src="{% static 'js/app.js' %}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="{% static 'js/magic-bento.js' %}"></script>
+<script src="{% static 'js/alerts.js' %}"></script>
+
+
+
+</body>
+
+</html>
+

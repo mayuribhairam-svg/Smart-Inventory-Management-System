@@ -1,0 +1,280 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard_unified.css' %}?v=4.1">
+<link rel="stylesheet" href="{% static 'css/forms.css' %}?v=1.0">
+{% endblock %}
+
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="form-container">
+    <div style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.75rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem;">{{ title }}</h2>
+        <p style="color: var(--text-gray);">Fill in the product details below</p>
+    </div>
+    
+    <form method="post" class="form-card">
+        {% csrf_token %}
+        
+        <!-- Basic Information -->
+
+
+
+        <div class="form-section">
+            <div class="form-section-title">
+                <i class="bi bi-box-seam"></i>
+                Basic Information
+            </div>
+            
+            <div class="form-row">
+                <div class="form-field">
+                    <label class="form-label form-label-required">Product Name</label>
+                    <input type="text" name="product_name" class="form-input" value="{{ product.product_name|default:'' }}" placeholder="Enter product name" required>
+                </div>
+                
+                <div class="form-field">
+                    <label class="form-label">SKU / Product Code</label>
+                    <input type="text" name="product_code" class="form-input" value="{{ product.product_code|default:'' }}" placeholder="Leave blank for auto-generate">
+                    <div class="form-hint">Leave blank to auto-generate (e.g., PROD-00001)</div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-field">
+                    <label class="form-label">Category</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <select name="category" class="form-select" style="flex: 1;">
+                            <option value="">Select Category</option>
+                            {% for category in categories %}
+                            <option value="{{ category.id }}" {% if product.category_id == category.id %}selected{% endif %}>{{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                       <a href="{% url 'products:category_create' %}?next=product_create"
+   class="btn btn-secondary"
+   style="white-space: nowrap;">
+    <i class="bi bi-plus-circle"></i> Add
+</a>
+                    </div>
+                </div>
+                
+                <div class="form-field">
+                    <label class="form-label">Unit</label>
+                    <select name="unit" class="form-select">
+                        <option value="pcs" {% if product.unit == 'pcs' %}selected{% endif %}>Pieces</option>
+                        <option value="box" {% if product.unit == 'box' %}selected{% endif %}>Box</option>
+                        <option value="kg" {% if product.unit == 'kg' %}selected{% endif %}>Kilogram</option>
+                        <option value="ltr" {% if product.unit == 'ltr' %}selected{% endif %}>Liter</option>
+                        <option value="mtr" {% if product.unit == 'mtr' %}selected{% endif %}>Meter</option>
+                        <option value="set" {% if product.unit == 'set' %}selected{% endif %}>Set</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Inventory Type -->
+<div class="form-row">
+    <div class="form-field">
+        <label class="form-label form-label-required">
+            Inventory Type
+        </label>
+
+        <select name="product_type" class="form-select" required>
+
+            <option value="RAW"
+                {% if product.product_type == 'RAW' %}selected{% endif %}>
+                Raw Material
+            </option>
+
+            <option value="SEMI"
+                {% if product.product_type == 'SEMI' %}selected{% endif %}>
+                Semi-Finished Goods
+            </option>
+
+            <option value="FINISHED"
+                {% if not product or product.product_type == 'FINISHED' %}selected{% endif %}>
+                Finished Goods
+            </option>
+
+        </select>
+
+        <div class="form-hint">
+            Select the type of inventory item.
+        </div>
+    </div>
+</div>
+            <div class="form-row">
+                <div class="form-field form-row-full">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-textarea" placeholder="Product description (optional)">{{ product.description|default:'' }}</textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pricing -->
+        <div class="form-section">
+            <div class="form-section-title">
+                <i class="bi bi-currency-rupee"></i>
+                Pricing Information
+            </div>
+            
+            <div class="form-row">
+                <div class="form-field">
+                    <label class="form-label form-label-required">Purchase Price</label>
+                    <div class="form-field-with-icon">
+                        <i class="bi bi-currency-rupee form-field-icon"></i>
+                        <input type="number" name="purchase_price" class="form-input form-input-with-icon" value="{{ product.purchase_price|default:'0' }}" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-hint">Cost price per unit</div>
+                </div>
+                
+                <div class="form-field">
+                    <label class="form-label form-label-required">Selling Price</label>
+                    <div class="form-field-with-icon">
+                        <i class="bi bi-currency-rupee form-field-icon"></i>
+                        <input type="number" name="selling_price" class="form-input form-input-with-icon" value="{{ product.selling_price|default:'0' }}" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-hint">Price at which you sell</div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-field">
+                    <label class="form-label">MRP (Maximum Retail Price)</label>
+                    <div class="form-field-with-icon">
+                        <i class="bi bi-currency-rupee form-field-icon"></i>
+                        <input type="number" name="mrp" class="form-input form-input-with-icon" value="{{ product.mrp|default:'0' }}" step="0.01" min="0">
+                    </div>
+                </div>
+                
+                <div class="form-field">
+                    <label class="form-label">Discount (%)</label>
+                    <div class="form-field-with-icon">
+                        <i class="bi bi-percent form-field-icon"></i>
+                        <input type="number" name="discount" class="form-input form-input-with-icon" value="{{ product.discount|default:'0' }}" step="0.01" min="0" max="100">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Inventory -->
+        <div class="form-section">
+            <div class="form-section-title">
+                <i class="bi bi-box-seam"></i>
+                Inventory Management
+            </div>
+            
+            {% if not product.pk %}
+            <div class="form-row">
+                <div class="form-field">
+                    <label class="form-label">Initial Stock</label>
+                    <input type="number" name="initial_stock" class="form-input" value="0" min="0">
+                    <div class="form-hint">Starting inventory quantity</div>
+                </div>
+            </div>
+            {% endif %}
+            
+            <div class="form-row">
+                <div class="form-field">
+                    <label class="form-label form-label-required">Minimum Quantity</label>
+                    <input type="number" name="minimum_quantity" class="form-input" value="{{ product.minimum_quantity|default:'10' }}" min="0" required>
+                    <div class="form-hint">Alert when stock reaches this level</div>
+                </div>
+                
+                <div class="form-field">
+                    <label class="form-label form-label-required">Buffer Quantity</label>
+                    <input type="number" name="buffer_quantity" class="form-input" value="{{ product.buffer_quantity|default:'20' }}" min="0" required>
+                    <div class="form-hint">Safe stock level to maintain</div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-field">
+                    <label class="form-label form-label-required">Maximum Quantity</label>
+                    <input type="number" name="maximum_quantity" class="form-input" value="{{ product.maximum_quantity|default:'1000' }}" min="0" required>
+                    <div class="form-hint">Maximum stock capacity</div>
+                </div>
+                
+                <div class="form-field">
+                    <label class="form-label">Status</label>
+                    <select name="is_active" class="form-select">
+                        <option value="1" {% if product.is_active %}selected{% endif %}>Active</option>
+                        <option value="0" {% if not product.is_active %}selected{% endif %}>Inactive</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-circle"></i>
+                {% if product.pk %}Update Product{% else %}Save Product{% endif %}
+            </button>
+            <a href="{% url 'products:list' %}" class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i>
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.querySelector('.form-card');
+    if (!form) return;
+
+    const storageKey = 'productFormDraft';
+    let isSubmitting = false;
+
+    // Restore previously entered product details
+    const savedData = sessionStorage.getItem(storageKey);
+
+    if (savedData) {
+        const data = JSON.parse(savedData);
+
+        Object.keys(data).forEach(function (name) {
+            const field = form.elements.namedItem(name);
+
+            if (!field) return;
+
+            if (field.type === 'checkbox' || field.type === 'radio') {
+                field.checked = data[name];
+            } else {
+                field.value = data[name];
+            }
+        });
+
+        sessionStorage.removeItem(storageKey);
+    }
+
+    // Save product details when leaving for Add Category
+    window.addEventListener('pagehide', function () {
+        if (isSubmitting) return;
+
+        const data = {};
+
+        form.querySelectorAll('input, select, textarea').forEach(function (field) {
+            if (!field.name || field.name === 'csrfmiddlewaretoken') return;
+
+            if (field.type === 'checkbox' || field.type === 'radio') {
+                data[field.name] = field.checked;
+            } else {
+                data[field.name] = field.value;
+            }
+        });
+
+        sessionStorage.setItem(storageKey, JSON.stringify(data));
+    });
+
+    // Clear saved details when submitting the product
+    form.addEventListener('submit', function () {
+        isSubmitting = true;
+        sessionStorage.removeItem(storageKey);
+    });
+});
+</script>
+
+{% endblock %}
