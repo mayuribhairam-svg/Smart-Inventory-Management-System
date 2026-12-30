@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     'ai_agent.apps.AiAgentConfig',
     'dashboard.apps.DashboardConfig',
     'notifications.apps.NotificationsConfig',
+    'apriori.apps.AprioriConfig',
 ]
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

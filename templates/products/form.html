@@ -15,7 +15,7 @@
         <p style="color: var(--text-gray);">Fill in the product details below</p>
     </div>
     
-    <form method="post" class="form-card">
+  <form method="post" class="form-card" data-product-id="{{ product.pk|default:'' }}">
         {% csrf_token %}
         
         <!-- Basic Information -->
@@ -223,8 +223,11 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+   
     const form = document.querySelector('.form-card');
     if (!form) return;
+
+    if (form.dataset.productId) return;
 
     const storageKey = 'productFormDraft';
     let isSubmitting = false;

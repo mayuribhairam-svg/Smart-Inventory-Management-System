@@ -66,6 +66,12 @@
 
     <div class="sidebar-section-title">AI & ANALYTICS</div>
 
+    <a href="{% url 'apriori:analysis' %}"
+   class="sidebar-nav-item {% if 'apriori' in request.path %}active{% endif %}">
+    <i class="bi bi-diagram-3 sidebar-nav-icon"></i>
+    Apriori Analysis
+</a>
+
     <a href="{% url 'forecasting:home' %}"
        class="sidebar-nav-item {% if 'forecasting' in request.path %}active{% endif %}">
         <i class="bi bi-graph-up sidebar-nav-icon"></i>

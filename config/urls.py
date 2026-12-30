@@ -24,6 +24,7 @@ urlpatterns = [
     path("forecasting/", include("forecasting.urls")),
     path("notifications/", include("notifications.urls")),
     path("ai-assistant/", include("ai_agent.urls")),
+    path("apriori/", include("apriori.urls")),
 ]
 
 if settings.DEBUG:

@@ -1,0 +1,129 @@
+
+{% extends 'dashboard_base.html' %}
+
+{% block page_title %}Apriori Analysis{% endblock %}
+
+{% block dashboard_content %}
+
+<div style="padding: 20px;">
+
+    <h2 style="margin-bottom: 8px;">Raw Material Purchase Analysis</h2>
+
+    <p style="color: #777; margin-bottom: 25px;">
+        Apriori Data Mining Algorithm - Purchase Pattern Analysis
+    </p>
+
+    <!-- Summary -->
+    <div style="background: #fff; padding: 20px; border-radius: 10px; border: 1px solid #eee; margin-bottom: 25px;">
+
+        <h3>Total Purchase Transactions</h3>
+
+        <h2 style="color: #2563eb; margin-top: 10px;">
+            {{ total_transactions }}
+        </h2>
+
+    </div>
+
+    <!-- Frequent Itemsets -->
+    <h3 style="margin-bottom: 15px;">Frequent Raw Material Combinations</h3>
+
+    {% if frequent_itemsets %}
+
+        <div style="overflow-x: auto; margin-bottom: 30px;">
+
+            <table style="width: 100%; border-collapse: collapse; background: white;">
+
+                <thead>
+                    <tr style="background: #f3f4f6;">
+                        <th style="padding: 12px; text-align: left;">Raw Materials</th>
+                        <th style="padding: 12px; text-align: left;">Support</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for itemset in frequent_itemsets %}
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 12px;">
+                            {{ itemset.items|join:", " }}
+                        </td>
+                        <td style="padding: 12px;">
+                            {{ itemset.support|floatformat:2 }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p style="padding: 20px; background: #fff; border-radius: 8px; color: #777;">
+            No frequent combinations found. Add more raw material purchase transactions.
+        </p>
+
+    {% endif %}
+
+    <!-- Association Rules -->
+    <h3 style="margin: 25px 0 15px;">Purchase Association Rules</h3>
+
+    {% if association_rules %}
+
+        <div style="overflow-x: auto;">
+
+            <table style="width: 100%; border-collapse: collapse; background: white;">
+
+                <thead>
+                    <tr style="background: #f3f4f6;">
+                        <th style="padding: 12px; text-align: left;">If Purchased</th>
+                        <th style="padding: 12px; text-align: left;">Recommended</th>
+                        <th style="padding: 12px; text-align: left;">Support</th>
+                        <th style="padding: 12px; text-align: left;">Confidence</th>
+                        <th style="padding: 12px; text-align: left;">Lift</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for rule in association_rules %}
+                    <tr style="border-bottom: 1px solid #eee;">
+
+                        <td style="padding: 12px;">
+                            {{ rule.antecedent|join:", " }}
+                        </td>
+
+                        <td style="padding: 12px;">
+                            {{ rule.consequent|join:", " }}
+                        </td>
+
+                        <td style="padding: 12px;">
+                            {{ rule.support|floatformat:2 }}
+                        </td>
+
+                        <td style="padding: 12px;">
+                            {{ rule.confidence|floatformat:2 }}
+                        </td>
+
+                        <td style="padding: 12px;">
+                            {{ rule.lift|floatformat:2 }}
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p style="padding: 20px; background: #fff; border-radius: 8px; color: #777; margin-top: 15px;">
+            No association rules found yet. More purchase history may be needed.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

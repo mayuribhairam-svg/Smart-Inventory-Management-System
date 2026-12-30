@@ -30,6 +30,15 @@
                     <div style="font-weight: 600;">{{ product.get_unit_display }}</div>
                 </div>
                 <div>
+    <div style="color: var(--text-gray); font-size: 0.875rem; margin-bottom: 0.25rem;">
+        Inventory Type
+    </div>
+
+    <div style="font-weight: 600;">
+        {{ product.get_product_type_display }}
+    </div>
+</div>
+                <div>
                     <div style="color: var(--text-gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Status</div>
                     <span class="badge badge-{% if stock_status == 'healthy' %}success{% elif stock_status == 'low_stock' %}warning{% elif stock_status == 'critical' %}critical{% elif stock_status == 'out_of_stock' %}danger{% else %}info{% endif %}">
                         {{ stock_status|title }}

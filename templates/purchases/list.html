@@ -23,6 +23,7 @@
                 <th>Price</th>
                 <th>Total</th>
                 <th>Supplier</th>
+                <th>Invoice Number</th>
                 <th>Date</th>
             </tr>
         </thead>
@@ -34,11 +35,12 @@
                 <td>₹{{ purchase.purchase_price }}</td>
                 <td>₹{{ purchase.get_total_amount|floatformat:2 }}</td>
                 <td>{{ purchase.supplier|default:"-" }}</td>
+                <td>{{ purchase.invoice_number|default:"-" }}</td>
                 <td>{{ purchase.purchase_date }}</td>
             </tr>
             {% empty %}
             <tr>
-                <td colspan="6">
+                <td colspan="7">
                     <div class="empty-state">
                         <div class="empty-state-icon"><i class="bi bi-cart-plus"></i></div>
                         <div class="empty-state-title">No Purchases Yet</div>
