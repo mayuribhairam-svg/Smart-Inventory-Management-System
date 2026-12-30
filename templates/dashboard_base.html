@@ -109,10 +109,19 @@
                 <h1>{% block page_title %}Dashboard{% endblock %}</h1>
             </div>
             <div class="topbar-right">
-                <div class="topbar-notification">
-                    <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
-                    <span class="notification-badge">3</span>
-                </div>
+
+
+<a href="{% url 'notifications:list' %}"
+   class="topbar-notification"
+   title="Notifications"
+   style="text-decoration: none; cursor: pointer;">
+
+    <i class="bi bi-bell" style="font-size: 1.25rem;"></i>
+
+</a>
+
+
+
                 <div class="topbar-user">
                     <div class="user-avatar">{{ user.first_name.0 }}{{ user.last_name.0 }}</div>
                     <div>
